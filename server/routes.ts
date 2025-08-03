@@ -81,7 +81,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })
       );
 
-      const validModules = modules.filter(Boolean);
+      const validModules = modules.filter((module): module is NonNullable<typeof module> => Boolean(module));
 
       // Generate PDF
       const pdfBuffer = await pdfGenerator.generatePDF(document, validModules);
@@ -106,6 +106,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       { value: "international", label: "International Tax" },
     ];
     res.json(categories);
+  });
+
+  // Get planning types
+  app.get("/api/planning-types", async (req, res) => {
+    const planningTypes = [
+      { value: "transaction-analysis", label: "Transaction Analysis" },
+      { value: "compliance-review", label: "Compliance Review" },
+      { value: "strategic-planning", label: "Strategic Tax Planning" },
+      { value: "restructuring", label: "Business Restructuring" },
+      { value: "succession-planning", label: "Succession Planning" },
+      { value: "tax-optimization", label: "Tax Optimization" },
+      { value: "risk-assessment", label: "Risk Assessment & Mitigation" },
+    ];
+    res.json(planningTypes);
   });
 
   const httpServer = createServer(app);

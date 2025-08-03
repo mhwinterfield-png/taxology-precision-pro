@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { factPatternRequestSchema, type FactPatternRequest } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
@@ -26,12 +26,30 @@ export function FactPatternForm({ onDocumentGenerated }: FactPatternFormProps) {
     resolver: zodResolver(factPatternRequestSchema),
     defaultValues: {
       category: undefined,
+      planningType: undefined,
       factPattern: "",
       preferences: {
         includeDiagrams: true,
         includeComparisons: true,
         detailedCitations: true,
       },
+    },
+  });
+
+  // Fetch categories and planning types
+  const { data: categories } = useQuery({
+    queryKey: ["/api/categories"],
+    queryFn: async () => {
+      const response = await fetch("/api/categories");
+      return response.json();
+    },
+  });
+
+  const { data: planningTypes } = useQuery({
+    queryKey: ["/api/planning-types"],
+    queryFn: async () => {
+      const response = await fetch("/api/planning-types");
+      return response.json();
     },
   });
 
@@ -59,15 +77,6 @@ export function FactPatternForm({ onDocumentGenerated }: FactPatternFormProps) {
   const onSubmit = (data: FactPatternRequest) => {
     generateDocumentMutation.mutate(data);
   };
-
-  const categories = [
-    { value: "partnership", label: "Partnership Taxation" },
-    { value: "corporate", label: "Corporate Tax Planning" },
-    { value: "estate", label: "Estate Planning" },
-    { value: "individual", label: "Individual Tax Strategy" },
-    { value: "business", label: "Business Restructuring" },
-    { value: "international", label: "International Tax" },
-  ];
 
   return (
     <Card className="bg-white rounded-xl shadow-lg border border-gray-200">
@@ -98,9 +107,37 @@ export function FactPatternForm({ onDocumentGenerated }: FactPatternFormProps) {
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {categories.map((category) => (
+                      {categories?.map((category: any) => (
                         <SelectItem key={category.value} value={category.value}>
                           {category.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {/* Planning Type Selection */}
+            <FormField
+              control={form.control}
+              name="planningType"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-sm font-medium text-gray-700">
+                    Planning Type
+                  </FormLabel>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-gray-900">
+                        <SelectValue placeholder="Select planning type..." />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {planningTypes?.map((planningType: any) => (
+                        <SelectItem key={planningType.value} value={planningType.value}>
+                          {planningType.label}
                         </SelectItem>
                       ))}
                     </SelectContent>

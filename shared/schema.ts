@@ -9,6 +9,16 @@ export const taxCategorySchema = z.enum([
   "international"
 ]);
 
+export const planningTypeSchema = z.enum([
+  "transaction-analysis",
+  "compliance-review",
+  "strategic-planning",
+  "restructuring",
+  "succession-planning",
+  "tax-optimization",
+  "risk-assessment"
+]);
+
 export const reportPreferencesSchema = z.object({
   includeDiagrams: z.boolean().default(true),
   includeComparisons: z.boolean().default(true),
@@ -17,6 +27,7 @@ export const reportPreferencesSchema = z.object({
 
 export const factPatternRequestSchema = z.object({
   category: taxCategorySchema,
+  planningType: planningTypeSchema,
   factPattern: z.string().min(50, "Fact pattern must be at least 50 characters").max(2000, "Fact pattern cannot exceed 2000 characters"),
   preferences: reportPreferencesSchema,
 });
@@ -57,6 +68,7 @@ export const taxModuleSchema = z.object({
 });
 
 export type TaxCategory = z.infer<typeof taxCategorySchema>;
+export type PlanningType = z.infer<typeof planningTypeSchema>;
 export type ReportPreferences = z.infer<typeof reportPreferencesSchema>;
 export type FactPatternRequest = z.infer<typeof factPatternRequestSchema>;
 export type TaxDocument = z.infer<typeof taxDocumentSchema>;
