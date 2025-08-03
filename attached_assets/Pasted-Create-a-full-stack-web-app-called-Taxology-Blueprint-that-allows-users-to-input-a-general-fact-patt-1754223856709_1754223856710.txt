@@ -1,0 +1,58 @@
+Create a full-stack web app called Taxology Blueprint that allows users to input a general fact pattern (individual or business scenario) and outputs a professionally formatted PDF tax planning document (20–50 pages) filled with narrative explanations, charts, diagrams, and tax concepts.
+
+App Overview:
+
+This tool is designed to generate evergreen, educational tax reports that explain complex tax concepts using:
+	•	General fact patterns (e.g., partnership share valuations, estate step-up basis, corporate restructuring scenarios)
+	•	Dynamic visual aids (charts, diagrams, process flows)
+	•	IRS publication references (static snippets for MVP)
+	•	Modular content blocks explaining each tax concept step-by-step.
+
+Key Features:
+	1.	Input Page (Fact Pattern Entry):
+	•	A large text box where the user enters a general fact pattern (e.g., “A partner is selling a 25% interest in an LLC taxed as a partnership…”).
+	•	A dropdown to select broad topic categories (Partnership Taxation, Corporate Tax Planning, Estate Planning, etc.).
+	•	No need for client-specific data like age/income.
+	2.	Content Engine:
+	•	Parse the fact pattern and select pre-written tax modules (from JSON files) relevant to the topic.
+	•	Each module should contain:
+	•	Narrative explanations (e.g., “Partnership interest valuation involves…”)
+	•	Embedded diagrams/flowcharts (use placeholder visuals or generate charts via Chart.js/D3.js)
+	•	IRS reference citations (simulate pulling from IRS.gov docs using local data)
+	•	Cross-links between related concepts.
+	•	Ensure each tax concept is fully explained, allowing the document to expand up to 50 pages if needed.
+	3.	Document Assembly & Design:
+	•	Create a high-end PDF layout template with:
+	•	Cover page (editable title/subtitle)
+	•	Table of Contents (auto-generated)
+	•	Section headers, pull quotes, and sidebar notes for visual richness.
+	•	Full-page diagrams and inline charts.
+	•	Use Puppeteer (preferred) or jsPDF for PDF generation.
+	•	Ensure PDF output matches professional consulting firm standards.
+	4.	Visual Elements:
+	•	Generate diagrams explaining flows (e.g., partner exit valuation flows, S-Corp distributions).
+	•	Charts to illustrate tax impact comparisons (e.g., ordinary income vs capital gains treatment on sale of partnership interest).
+	•	Use visual motif templates to ensure a cohesive design style across pages.
+	5.	Export & Deliverable:
+	•	A Download PDF button after report generation.
+	•	Ensure file is optimized for both on-screen reading and professional print (CMYK-safe colors if possible).
+
+Technical Stack:
+	•	Frontend: React + Tailwind CSS (or custom CSS focused on PDF-friendly design)
+	•	Backend: Node.js/Express
+	•	Visualization: Chart.js and custom SVG diagrams
+	•	PDF Generation: Puppeteer (for pixel-perfect HTML-to-PDF rendering)
+	•	Data Layer: JSON files containing evergreen tax explanations, diagrams, and IRS citations.
+
+Folder Structure:
+	•	/components: FactPatternForm, ReportPreview, ChartComponents
+	•	/api: GenerateReport.js, ContentSelector.js
+	•	/data: TaxModules.json (narratives), IRSReferences.json (citations), DiagramAssets/
+	•	/utils: PDFGeneration.js, ContentAssembly.js
+	•	/styles: PDFStyles.css
+
+MVP Notes:
+	•	Simulate fetching IRS and evergreen content by storing content blocks in JSON files.
+	•	Ensure each tax module is modular and reusable across multiple fact patterns.
+	•	Structure code to allow easy addition of new tax concepts, charts, and visual flows.
+	•	The final document should be capable of explaining complex tax strategies visually and narratively, even from minimal input.”
