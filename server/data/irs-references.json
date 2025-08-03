@@ -1,0 +1,69 @@
+{
+  "sections": [
+    {
+      "section": "IRC Section 751",
+      "title": "Unrealized Receivables and Inventory Items",
+      "description": "Requires ordinary income treatment for certain partnership distributions and sales",
+      "url": "https://www.law.cornell.edu/uscode/text/26/751"
+    },
+    {
+      "section": "IRC Section 1014",
+      "title": "Basis of Property Acquired from a Decedent",
+      "description": "Provides stepped-up basis for inherited property",
+      "url": "https://www.law.cornell.edu/uscode/text/26/1014"
+    },
+    {
+      "section": "IRC Section 368",
+      "title": "Definitions Relating to Corporate Reorganizations",
+      "description": "Defines tax-free reorganization transactions",
+      "url": "https://www.law.cornell.edu/uscode/text/26/368"
+    },
+    {
+      "section": "IRC Section 482",
+      "title": "Allocation of Income and Deductions Among Taxpayers",
+      "description": "Transfer pricing authority for related party transactions",
+      "url": "https://www.law.cornell.edu/uscode/text/26/482"
+    }
+  ],
+  "regulations": [
+    {
+      "regulation": "Treas. Reg. § 1.751-1",
+      "title": "Unrealized Receivables and Inventory Items",
+      "description": "Detailed regulations for Section 751 application"
+    },
+    {
+      "regulation": "Treas. Reg. § 1.1014-1",
+      "title": "Basis of Property Acquired from a Decedent",
+      "description": "Implementation guidance for stepped-up basis rules"
+    },
+    {
+      "regulation": "Treas. Reg. § 1.368-1",
+      "title": "Purpose and Scope of Reorganization Rules",
+      "description": "General requirements for tax-free reorganizations"
+    }
+  ],
+  "revenue_rulings": [
+    {
+      "ruling": "Rev. Rul. 59-60",
+      "title": "Valuation of Closely Held Stock",
+      "description": "Foundational guidance on business valuation principles"
+    },
+    {
+      "ruling": "Rev. Rul. 2001-25",
+      "title": "Continuity of Interest in Corporate Reorganizations",
+      "description": "Modern interpretation of continuity requirements"
+    }
+  ],
+  "court_cases": [
+    {
+      "case": "Mandelbaum v. Commissioner",
+      "citation": "T.C. Memo. 1995-255",
+      "description": "Landmark case on valuation discounts for family limited partnerships"
+    },
+    {
+      "case": "Estate of Andrews v. Commissioner",
+      "citation": "79 T.C. 938 (1982)",
+      "description": "Important precedent for minority interest discounts"
+    }
+  ]
+}

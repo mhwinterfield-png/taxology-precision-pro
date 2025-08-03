@@ -1,0 +1,238 @@
+[
+  {
+    "id": "partnership-section-751",
+    "title": "Section 751 Hot Assets Analysis",
+    "category": "partnership",
+    "keywords": ["section 751", "hot assets", "partnership sale", "ordinary income", "unrealized receivables", "inventory"],
+    "content": {
+      "summary": "Section 751 of the Internal Revenue Code requires special treatment for the sale or exchange of partnership interests when the partnership holds 'hot assets' such as unrealized receivables and inventory items.",
+      "sections": [
+        {
+          "title": "Overview of Section 751",
+          "content": "Section 751 prevents partners from converting ordinary income into capital gain by selling their partnership interests. When a partner sells their interest in a partnership that holds hot assets, the portion of the sale attributable to those assets is treated as ordinary income rather than capital gain.",
+          "citations": ["IRC Section 751", "Treas. Reg. § 1.751-1"]
+        },
+        {
+          "title": "Unrealized Receivables",
+          "content": "Unrealized receivables include any rights to payment for goods delivered or services rendered that have not been included in the partnership's income. This also includes depreciation recapture potential under Sections 1245 and 1250.",
+          "citations": ["IRC Section 751(c)", "Treas. Reg. § 1.751-1(c)"]
+        },
+        {
+          "title": "Inventory Items",
+          "content": "Inventory items include not only traditional inventory but also any property that would not be considered a capital asset in the hands of the partnership. This includes property held primarily for sale to customers in the ordinary course of business.",
+          "citations": ["IRC Section 751(d)", "Treas. Reg. § 1.751-1(d)"]
+        },
+        {
+          "title": "Calculation Methodology",
+          "content": "The amount treated as ordinary income is determined by the partner's share of the partnership's hot assets at the time of sale. This requires a careful valuation of both the partnership interest and the underlying hot assets.",
+          "citations": ["Treas. Reg. § 1.751-1(g)"]
+        }
+      ],
+      "diagrams": [
+        {
+          "type": "flowchart",
+          "title": "Section 751 Analysis Process",
+          "data": {
+            "steps": ["Identify Hot Assets", "Value Hot Assets", "Calculate Partner's Share", "Determine Ordinary Income Portion"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "partnership-valuation",
+    "title": "Partnership Interest Valuation Methods",
+    "category": "partnership",
+    "keywords": ["valuation", "partnership interest", "fair market value", "asset approach", "income approach"],
+    "content": {
+      "summary": "Accurate valuation of partnership interests is crucial for tax planning, compliance, and transaction structuring. Multiple approaches may be used depending on the circumstances.",
+      "sections": [
+        {
+          "title": "Asset-Based Approach",
+          "content": "The asset-based approach values the partnership interest based on the partner's proportionate share of the partnership's net assets at fair market value. This method is often appropriate for partnerships holding primarily investment assets.",
+          "citations": ["Rev. Rul. 59-60", "Estate of Jung v. Commissioner"]
+        },
+        {
+          "title": "Income Approach",
+          "content": "The income approach values the partnership interest based on the present value of expected future cash flows attributable to the interest. This method considers the partnership's earning capacity and growth prospects.",
+          "citations": ["Rev. Rul. 59-60", "Treas. Reg. § 25.2512-2"]
+        },
+        {
+          "title": "Market Approach",
+          "content": "The market approach compares the partnership interest to similar interests that have been sold in arm's length transactions. This method may be limited by the availability of comparable transactions.",
+          "citations": ["Rev. Rul. 59-60"]
+        },
+        {
+          "title": "Discounts and Premiums",
+          "content": "Valuation may include discounts for lack of marketability, minority interest positions, or key person dependency. Conversely, premiums may apply for control positions or strategic value.",
+          "citations": ["Mandelbaum v. Commissioner", "Estate of Andrews v. Commissioner"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "corporate-entity-selection",
+    "title": "Corporate Entity Selection and Tax Elections",
+    "category": "corporate",
+    "keywords": ["entity selection", "c corporation", "s corporation", "llc", "tax election"],
+    "content": {
+      "summary": "Choosing the appropriate entity structure and tax elections is fundamental to effective corporate tax planning. Each option has distinct advantages and limitations that must be carefully evaluated.",
+      "sections": [
+        {
+          "title": "C Corporation Taxation",
+          "content": "C corporations are subject to double taxation - corporate-level tax on income and shareholder-level tax on distributions. However, they offer advantages such as unlimited growth potential, multiple classes of stock, and certain tax benefits for qualified small business stock.",
+          "citations": ["IRC Section 11", "IRC Section 1202"]
+        },
+        {
+          "title": "S Corporation Election",
+          "content": "S corporations are pass-through entities that avoid corporate-level taxation while providing limited liability protection. Restrictions include limits on number and type of shareholders, and prohibition on multiple classes of stock.",
+          "citations": ["IRC Section 1361", "IRC Section 1362"]
+        },
+        {
+          "title": "LLC Tax Flexibility",
+          "content": "Limited liability companies can elect their tax treatment, choosing to be taxed as sole proprietorships, partnerships, S corporations, or C corporations. This flexibility allows for optimal tax planning based on specific circumstances.",
+          "citations": ["Treas. Reg. § 301.7701-3"]
+        },
+        {
+          "title": "Comparative Analysis Framework",
+          "content": "Entity selection requires analysis of factors including liability protection, tax efficiency, operational flexibility, capital structure needs, and exit strategy considerations. The optimal choice depends on the specific facts and circumstances.",
+          "citations": ["Rev. Rul. 2004-59"]
+        }
+      ],
+      "diagrams": [
+        {
+          "type": "comparison",
+          "title": "Entity Tax Treatment Comparison",
+          "data": {
+            "entities": ["C-Corp", "S-Corp", "LLC", "Partnership"],
+            "attributes": ["Pass-through", "Limited Liability", "Operational Flexibility", "Tax Benefits"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "estate-step-up-basis",
+    "title": "Step-Up in Basis at Death",
+    "category": "estate",
+    "keywords": ["step-up basis", "estate planning", "inheritance", "fair market value", "section 1014"],
+    "content": {
+      "summary": "Section 1014 provides that property acquired from a decedent generally receives a stepped-up basis equal to its fair market value at the date of death. This provision can result in significant tax savings for beneficiaries.",
+      "sections": [
+        {
+          "title": "General Rule for Step-Up in Basis",
+          "content": "Property acquired from a decedent receives a basis equal to its fair market value at the date of death (or alternate valuation date if elected). This eliminates built-in capital gains that existed during the decedent's lifetime.",
+          "citations": ["IRC Section 1014(a)", "Treas. Reg. § 1.1014-1"]
+        },
+        {
+          "title": "Property Qualifying for Step-Up",
+          "content": "Most property owned by the decedent at death qualifies for step-up in basis. However, certain property is excluded, including income in respect of a decedent (IRD) and property acquired by gift within one year of death.",
+          "citations": ["IRC Section 1014(c)", "IRC Section 691"]
+        },
+        {
+          "title": "Community Property States",
+          "content": "In community property states, both the decedent's and surviving spouse's shares of community property receive a stepped-up basis at the first spouse's death, providing enhanced tax benefits.",
+          "citations": ["IRC Section 1014(b)(6)", "Rev. Rul. 87-98"]
+        },
+        {
+          "title": "Planning Strategies",
+          "content": "Estate planning strategies should consider the step-up in basis benefit when evaluating lifetime gifts versus bequests. Retaining highly appreciated property until death may provide greater overall tax benefits than making lifetime gifts.",
+          "citations": ["Estate of Smith v. Commissioner"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "business-restructuring",
+    "title": "Tax-Free Business Reorganizations",
+    "category": "business",
+    "keywords": ["reorganization", "tax-free", "merger", "acquisition", "section 368"],
+    "content": {
+      "summary": "Section 368 provides for tax-deferred treatment of certain corporate reorganizations, allowing businesses to restructure without immediate tax consequences when specific requirements are met.",
+      "sections": [
+        {
+          "title": "Types of Reorganizations",
+          "content": "Section 368 defines seven types of reorganizations (A through G), each with specific requirements. The most common are statutory mergers (A), stock-for-stock exchanges (B), and asset acquisitions (C).",
+          "citations": ["IRC Section 368(a)", "Treas. Reg. § 1.368-1"]
+        },
+        {
+          "title": "Continuity Requirements",
+          "content": "Tax-free treatment requires continuity of interest, continuity of business enterprise, and a valid business purpose. These requirements ensure that reorganizations represent genuine business restructuring rather than tax avoidance schemes.",
+          "citations": ["Treas. Reg. § 1.368-1(e)", "Rev. Rul. 2001-25"]
+        },
+        {
+          "title": "Boot and Recognition",
+          "content": "Receipt of non-qualifying consideration (boot) in a reorganization may trigger gain recognition to the extent of the lesser of boot received or gain realized. Proper structuring can minimize or eliminate boot.",
+          "citations": ["IRC Section 356", "Treas. Reg. § 1.356-1"]
+        },
+        {
+          "title": "Basis and Holding Period",
+          "content": "In tax-free reorganizations, shareholders generally retain their basis in the original stock, with adjustments for any boot received. Holding periods typically carry over from the original investment.",
+          "citations": ["IRC Section 358", "IRC Section 1223"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "international-transfer-pricing",
+    "title": "Transfer Pricing and Section 482",
+    "category": "international",
+    "keywords": ["transfer pricing", "section 482", "arm's length", "international", "related parties"],
+    "content": {
+      "summary": "Section 482 grants the IRS authority to adjust income, deductions, and credits between related entities to reflect arm's length pricing. Proper transfer pricing documentation is essential for multinational businesses.",
+      "sections": [
+        {
+          "title": "Arm's Length Standard",
+          "content": "The arm's length standard requires that intercompany transactions be priced as if the parties were unrelated and dealing at arm's length. This standard is applied using various methodologies depending on the type of transaction.",
+          "citations": ["IRC Section 482", "Treas. Reg. § 1.482-1(b)"]
+        },
+        {
+          "title": "Transfer Pricing Methods",
+          "content": "Regulations provide specific methods for different types of transactions: comparable uncontrolled price (CUP), resale price, cost plus, profit split, and comparable profits method (CPM). The best method rule requires using the most reliable method.",
+          "citations": ["Treas. Reg. § 1.482-3 through 1.482-6"]
+        },
+        {
+          "title": "Documentation Requirements",
+          "content": "Taxpayers must maintain contemporaneous documentation supporting their transfer pricing positions. Adequate documentation can help avoid penalties and provide protection in examinations.",
+          "citations": ["Treas. Reg. § 1.6662-6", "IRC Section 6662(e)"]
+        },
+        {
+          "title": "Advance Pricing Agreements",
+          "content": "Advance pricing agreements (APAs) allow taxpayers to obtain prospective agreement with the IRS on transfer pricing methodologies, providing certainty and reducing examination risk.",
+          "citations": ["Rev. Proc. 2015-40"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "individual-retirement-planning",
+    "title": "Retirement Plan Tax Strategies",
+    "category": "individual",
+    "keywords": ["retirement planning", "401k", "ira", "roth conversion", "required distributions"],
+    "content": {
+      "summary": "Effective retirement planning requires understanding the tax implications of different retirement vehicles and implementing strategies to optimize tax efficiency throughout the accumulation and distribution phases.",
+      "sections": [
+        {
+          "title": "Traditional vs. Roth Accounts",
+          "content": "Traditional retirement accounts provide current deductions but require taxation of distributions, while Roth accounts are funded with after-tax dollars but provide tax-free growth and distributions. The choice depends on current versus expected future tax rates.",
+          "citations": ["IRC Section 401", "IRC Section 408A"]
+        },
+        {
+          "title": "Roth Conversion Strategies",
+          "content": "Converting traditional IRA funds to Roth IRAs can provide long-term tax benefits, especially during low-income years or when tax rates are expected to increase. Conversions are taxable events but may be strategically timed.",
+          "citations": ["IRC Section 408A(d)(3)", "Treas. Reg. § 1.408A-4"]
+        },
+        {
+          "title": "Required Minimum Distributions",
+          "content": "Traditional retirement accounts are subject to required minimum distributions beginning at age 73. Proper planning can minimize the tax impact of these distributions through timing strategies and Roth conversions.",
+          "citations": ["IRC Section 401(a)(9)", "Treas. Reg. § 1.401(a)(9)-1"]
+        },
+        {
+          "title": "Estate Planning Considerations",
+          "content": "Retirement accounts require special estate planning attention, including beneficiary designations, stretch opportunities, and the SECURE Act's impact on inherited retirement accounts.",
+          "citations": ["SECURE Act of 2019", "IRC Section 401(a)(9)(H)"]
+        }
+      ]
+    }
+  }
+]
