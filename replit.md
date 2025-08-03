@@ -4,6 +4,14 @@
 
 Taxology Blueprint is a full-stack web application that generates professional tax planning documents from user-provided fact patterns. The application transforms general tax scenarios into comprehensive, educational reports featuring visual aids, IRS references, and modular content explanations. Built with React frontend and Express backend, it uses a content engine to dynamically select relevant tax modules and assembles them into polished PDF documents suitable for professional consulting environments.
 
+## Recent Changes (August 3, 2025)
+
+✓ Enhanced user interface with separate dropdowns for tax categories and planning types
+✓ Fixed Chrome/Puppeteer installation for reliable PDF generation
+✓ Added comprehensive planning type selection (Transaction Analysis, Strategic Planning, etc.)
+✓ Improved API endpoints with dual categorization system
+✓ Professional form validation and user experience enhancements
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
