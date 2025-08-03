@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { factPatternRequestSchema, type FactPatternRequest } from "@shared/schema";
+import { factPatternRequestSchema, type FactPatternRequest, type TaxCategory, type PlanningType } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,9 +16,10 @@ import { FileText, Edit } from "lucide-react";
 
 interface FactPatternFormProps {
   onDocumentGenerated: (document: any) => void;
+  onStartWizard?: (category: TaxCategory, planningType: PlanningType) => void;
 }
 
-export function FactPatternForm({ onDocumentGenerated }: FactPatternFormProps) {
+export function FactPatternForm({ onDocumentGenerated, onStartWizard }: FactPatternFormProps) {
   const { toast } = useToast();
   const [characterCount, setCharacterCount] = useState(0);
 

@@ -1,0 +1,252 @@
+[
+  {
+    "id": "partnership-basic-info",
+    "title": "Partnership Basic Information",
+    "description": "Let's start with basic information about the partnership structure and ownership.",
+    "category": "partnership",
+    "questions": [
+      {
+        "id": "entity_type",
+        "type": "select",
+        "question": "What type of entity are we dealing with?",
+        "description": "Select the legal structure of the business entity",
+        "required": true,
+        "options": [
+          {"value": "llc", "label": "LLC (Limited Liability Company)", "description": "Taxed as partnership by default"},
+          {"value": "general_partnership", "label": "General Partnership", "description": "Direct partnership structure"},
+          {"value": "limited_partnership", "label": "Limited Partnership", "description": "With general and limited partners"},
+          {"value": "llp", "label": "Limited Liability Partnership", "description": "Professional services partnership"}
+        ]
+      },
+      {
+        "id": "partner_count",
+        "type": "number",
+        "question": "How many partners/members are involved?",
+        "description": "Total number of ownership interests",
+        "required": true,
+        "validation": {"min": 2, "max": 50}
+      },
+      {
+        "id": "ownership_percentage",
+        "type": "number",
+        "question": "What percentage interest is being transferred/analyzed?",
+        "description": "Enter the ownership percentage (e.g., 25 for 25%)",
+        "required": true,
+        "validation": {"min": 1, "max": 100}
+      },
+      {
+        "id": "management_involvement",
+        "type": "select",
+        "question": "What is the level of management involvement?",
+        "description": "This affects tax treatment and valuation",
+        "required": true,
+        "options": [
+          {"value": "active_manager", "label": "Active Manager", "description": "Day-to-day involvement in operations"},
+          {"value": "passive_investor", "label": "Passive Investor", "description": "Limited involvement in management"},
+          {"value": "limited_partner", "label": "Limited Partner", "description": "No management rights"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "partnership-assets",
+    "title": "Partnership Assets & Operations",
+    "description": "Now let's identify the partnership's assets and business activities.",
+    "category": "partnership", 
+    "questions": [
+      {
+        "id": "primary_assets",
+        "type": "multiselect",
+        "question": "What types of assets does the partnership hold?",
+        "description": "Select all that apply - this affects Section 751 analysis",
+        "required": true,
+        "options": [
+          {"value": "real_estate", "label": "Real Estate", "description": "Commercial or investment property"},
+          {"value": "equipment", "label": "Equipment & Machinery", "description": "Depreciable business assets"},
+          {"value": "inventory", "label": "Inventory", "description": "Goods held for sale"},
+          {"value": "accounts_receivable", "label": "Accounts Receivable", "description": "Money owed by customers"},
+          {"value": "securities", "label": "Securities & Investments", "description": "Stocks, bonds, other investments"},
+          {"value": "intangibles", "label": "Intangible Assets", "description": "Patents, goodwill, etc."}
+        ]
+      },
+      {
+        "id": "depreciation_taken",
+        "type": "boolean",
+        "question": "Has the partnership claimed depreciation deductions?",
+        "description": "This is crucial for Section 1250 recapture analysis",
+        "required": true
+      },
+      {
+        "id": "asset_values",
+        "type": "number",
+        "question": "What is the approximate total fair market value of partnership assets?",
+        "description": "Enter amount in dollars (helps determine transaction size)",
+        "required": false,
+        "validation": {"min": 0}
+      },
+      {
+        "id": "business_type",
+        "type": "select",
+        "question": "What type of business does the partnership operate?",
+        "description": "Business type affects tax treatment",
+        "required": true,
+        "options": [
+          {"value": "real_estate", "label": "Real Estate Investment/Development"},
+          {"value": "professional_services", "label": "Professional Services"},
+          {"value": "manufacturing", "label": "Manufacturing/Production"},
+          {"value": "retail", "label": "Retail/Sales"},
+          {"value": "investment", "label": "Investment/Holding Company"},
+          {"value": "other", "label": "Other Business Activity"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "partnership-transaction",
+    "title": "Transaction Details",
+    "description": "Let's understand the specific transaction or scenario being analyzed.",
+    "category": "partnership",
+    "planningType": "transaction-analysis",
+    "questions": [
+      {
+        "id": "transaction_type",
+        "type": "select",
+        "question": "What type of transaction is occurring?",
+        "description": "Select the primary transaction type",
+        "required": true,
+        "options": [
+          {"value": "sale_to_third_party", "label": "Sale to Third Party", "description": "Outside buyer purchasing interest"},
+          {"value": "sale_to_partner", "label": "Sale to Existing Partner", "description": "Current partner buying out interest"},
+          {"value": "redemption", "label": "Partnership Redemption", "description": "Partnership buying back interest"},
+          {"value": "liquidation", "label": "Liquidating Distribution", "description": "Partnership winding down"},
+          {"value": "gift_transfer", "label": "Gift/Estate Transfer", "description": "Transfer without sale"}
+        ]
+      },
+      {
+        "id": "sale_price",
+        "type": "number",
+        "question": "What is the sale/transfer price?",
+        "description": "Enter the agreed-upon price (if applicable)",
+        "required": false,
+        "validation": {"min": 0}
+      },
+      {
+        "id": "payment_terms",
+        "type": "select",
+        "question": "What are the payment terms?",
+        "description": "Payment structure affects tax reporting",
+        "required": false,
+        "options": [
+          {"value": "lump_sum", "label": "Lump Sum Payment", "description": "Single payment at closing"},
+          {"value": "installment", "label": "Installment Payments", "description": "Payments over multiple years"},
+          {"value": "contingent", "label": "Contingent Payments", "description": "Payments based on future performance"}
+        ]
+      },
+      {
+        "id": "timing_concerns",
+        "type": "text",
+        "question": "Are there any specific timing considerations?",
+        "description": "Year-end planning, other transactions, etc.",
+        "required": false
+      }
+    ]
+  },
+  {
+    "id": "corporate-entity-setup",
+    "title": "Corporate Structure & Formation",
+    "description": "Let's gather information about the corporate entity and its structure.",
+    "category": "corporate",
+    "questions": [
+      {
+        "id": "entity_status",
+        "type": "select",
+        "question": "What is the current entity status?",
+        "description": "Current legal and tax structure",
+        "required": true,
+        "options": [
+          {"value": "new_formation", "label": "New Entity Formation", "description": "Planning a new business entity"},
+          {"value": "existing_corp", "label": "Existing C Corporation", "description": "Already incorporated as C-Corp"},
+          {"value": "existing_s_corp", "label": "Existing S Corporation", "description": "S-Corp election in place"},
+          {"value": "llc_considering", "label": "LLC Considering Election", "description": "LLC evaluating tax elections"}
+        ]
+      },
+      {
+        "id": "business_activities",
+        "type": "multiselect",
+        "question": "What business activities will the entity engage in?",
+        "description": "Select all applicable activities",
+        "required": true,
+        "options": [
+          {"value": "operating_business", "label": "Active Business Operations"},
+          {"value": "real_estate", "label": "Real Estate Investment"},
+          {"value": "professional_services", "label": "Professional Services"},
+          {"value": "consulting", "label": "Consulting/Advisory"},
+          {"value": "technology", "label": "Technology/Software"},
+          {"value": "manufacturing", "label": "Manufacturing"}
+        ]
+      },
+      {
+        "id": "ownership_structure",
+        "type": "select",
+        "question": "What ownership structure is planned?",
+        "description": "Number and type of owners affects entity choice",
+        "required": true,
+        "options": [
+          {"value": "single_owner", "label": "Single Owner", "description": "One individual or entity owner"},
+          {"value": "few_owners", "label": "2-5 Owners", "description": "Small group of owners"},
+          {"value": "many_owners", "label": "6+ Owners", "description": "Larger ownership group"},
+          {"value": "public_intent", "label": "Future Public Company", "description": "Plans for going public"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "estate-planning-basics",
+    "title": "Estate Planning Overview",
+    "description": "Let's understand the estate planning objectives and family situation.",
+    "category": "estate",
+    "questions": [
+      {
+        "id": "planning_goals",
+        "type": "multiselect",
+        "question": "What are the primary estate planning objectives?",
+        "description": "Select all that apply",
+        "required": true,
+        "options": [
+          {"value": "tax_minimization", "label": "Estate Tax Minimization"},
+          {"value": "wealth_transfer", "label": "Wealth Transfer to Next Generation"},
+          {"value": "business_succession", "label": "Business Succession Planning"},
+          {"value": "charitable_giving", "label": "Charitable Giving Strategy"},
+          {"value": "asset_protection", "label": "Asset Protection"}
+        ]
+      },
+      {
+        "id": "estate_size",
+        "type": "select",
+        "question": "What is the approximate estate size?",
+        "description": "Helps determine applicable exemptions and strategies",
+        "required": true,
+        "options": [
+          {"value": "under_exemption", "label": "Under Federal Exemption", "description": "Below $13+ million"},
+          {"value": "near_exemption", "label": "Near Federal Exemption", "description": "$10-20 million range"},
+          {"value": "over_exemption", "label": "Above Federal Exemption", "description": "Over $20 million"},
+          {"value": "substantial", "label": "Substantial Estate", "description": "Over $50 million"}
+        ]
+      },
+      {
+        "id": "asset_types",
+        "type": "multiselect",
+        "question": "What types of assets are involved?",
+        "description": "Asset types affect planning strategies",
+        "required": true, 
+        "options": [
+          {"value": "family_business", "label": "Family Business Interest"},
+          {"value": "real_estate", "label": "Real Estate Holdings"},
+          {"value": "securities", "label": "Securities Portfolio"},
+          {"value": "retirement_accounts", "label": "Retirement Accounts"},
+          {"value": "life_insurance", "label": "Life Insurance"}
+        ]
+      }
+    ]
+  }
+]

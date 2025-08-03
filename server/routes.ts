@@ -1,15 +1,16 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { factPatternRequestSchema, type FactPatternRequest } from "@shared/schema";
+import { factPatternRequestSchema, type FactPatternRequest, wizardResponseSchema, type WizardResponse } from "@shared/schema";
 import { contentEngine } from "./services/content-engine";
 import { pdfGenerator } from "./services/pdf-generator";
+import { generateFactPatternFromWizard } from "./services/wizard-service";
 import path from "path";
 import fs from "fs";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
-  // Initialize tax modules from JSON data
+  // Initialize tax modules and wizard steps from JSON data
   app.get("/api/init", async (req, res) => {
     try {
       // Load tax modules
@@ -18,6 +19,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       taxModulesData.forEach((module: any) => {
         storage.addTaxModule(module);
+      });
+
+      // Load wizard steps
+      const wizardStepsPath = path.join(process.cwd(), "server", "data", "wizard-steps.json");
+      const wizardStepsData = JSON.parse(fs.readFileSync(wizardStepsPath, "utf-8"));
+      
+      wizardStepsData.forEach((step: any) => {
+        storage.addWizardStep(step);
       });
 
       res.json({ message: "Application initialized successfully" });
@@ -120,6 +129,131 @@ export async function registerRoutes(app: Express): Promise<Server> {
       { value: "risk-assessment", label: "Risk Assessment & Mitigation" },
     ];
     res.json(planningTypes);
+  });
+
+  // Wizard API routes
+  
+  // Start a new wizard session
+  app.post("/api/wizard/start", async (req, res) => {
+    try {
+      const { category, planningType } = req.body;
+      
+      if (!category || !planningType) {
+        return res.status(400).json({ message: "Category and planning type are required" });
+      }
+
+      const session = await storage.createWizardSession({
+        category,
+        planningType,
+        currentStep: 0,
+        responses: [],
+      });
+
+      res.json({ sessionId: session.id, session });
+    } catch (error) {
+      console.error("Failed to start wizard session:", error);
+      res.status(500).json({ message: "Failed to start wizard session" });
+    }
+  });
+
+  // Get wizard steps for a category/planning type
+  app.get("/api/wizard/steps", async (req, res) => {
+    try {
+      const { category, planningType } = req.query;
+      
+      if (!category) {
+        return res.status(400).json({ message: "Category is required" });
+      }
+
+      const steps = await storage.getWizardStepsByCategory(
+        category as string, 
+        planningType as string
+      );
+
+      res.json(steps);
+    } catch (error) {
+      console.error("Failed to get wizard steps:", error);
+      res.status(500).json({ message: "Failed to get wizard steps" });
+    }
+  });
+
+  // Submit wizard step response
+  app.post("/api/wizard/respond/:sessionId", async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const response = wizardResponseSchema.parse(req.body);
+
+      const session = await storage.getWizardSession(sessionId);
+      if (!session) {
+        return res.status(404).json({ message: "Session not found" });
+      }
+
+      const updatedResponses = [...session.responses];
+      const existingResponseIndex = updatedResponses.findIndex(r => r.stepId === response.stepId);
+      
+      if (existingResponseIndex >= 0) {
+        updatedResponses[existingResponseIndex] = response;
+      } else {
+        updatedResponses.push(response);
+      }
+
+      const updatedSession = await storage.updateWizardSession(sessionId, {
+        responses: updatedResponses,
+        currentStep: session.currentStep + 1,
+      });
+
+      res.json({ session: updatedSession });
+    } catch (error) {
+      console.error("Failed to submit wizard response:", error);
+      res.status(500).json({ message: "Failed to submit response" });
+    }
+  });
+
+  // Complete wizard and generate fact pattern
+  app.post("/api/wizard/complete/:sessionId", async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const session = await storage.getWizardSession(sessionId);
+      
+      if (!session) {
+        return res.status(404).json({ message: "Session not found" });
+      }
+
+      // Generate fact pattern from responses
+      const factPattern = await generateFactPatternFromWizard(session);
+
+      const updatedSession = await storage.updateWizardSession(sessionId, {
+        completedAt: new Date(),
+        generatedFactPattern: factPattern,
+      });
+
+      res.json({ 
+        session: updatedSession,
+        factPattern,
+        category: session.category,
+        planningType: session.planningType 
+      });
+    } catch (error) {
+      console.error("Failed to complete wizard:", error);
+      res.status(500).json({ message: "Failed to complete wizard" });
+    }
+  });
+
+  // Get wizard session
+  app.get("/api/wizard/session/:sessionId", async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const session = await storage.getWizardSession(sessionId);
+      
+      if (!session) {
+        return res.status(404).json({ message: "Session not found" });
+      }
+
+      res.json({ session });
+    } catch (error) {
+      console.error("Failed to get wizard session:", error);
+      res.status(500).json({ message: "Failed to get session" });
+    }
   });
 
   const httpServer = createServer(app);

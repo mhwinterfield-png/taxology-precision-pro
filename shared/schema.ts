@@ -75,3 +75,50 @@ export type TaxDocument = z.infer<typeof taxDocumentSchema>;
 export type TaxModule = z.infer<typeof taxModuleSchema>;
 
 export type InsertTaxDocument = Omit<TaxDocument, "id" | "generatedAt">;
+
+// Wizard schemas
+export const wizardStepSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string(),
+  category: taxCategorySchema.optional(),
+  planningType: planningTypeSchema.optional(),
+  questions: z.array(z.object({
+    id: z.string(),
+    type: z.enum(["text", "select", "multiselect", "number", "date", "boolean"]),
+    question: z.string(),
+    description: z.string().optional(),
+    required: z.boolean().default(false),
+    options: z.array(z.object({
+      value: z.string(),
+      label: z.string(),
+      description: z.string().optional(),
+    })).optional(),
+    validation: z.object({
+      min: z.number().optional(),
+      max: z.number().optional(),
+      pattern: z.string().optional(),
+    }).optional(),
+  })),
+});
+
+export const wizardResponseSchema = z.object({
+  stepId: z.string(),
+  answers: z.record(z.string(), z.any()),
+});
+
+export const wizardSessionSchema = z.object({
+  id: z.string(),
+  category: taxCategorySchema,
+  planningType: planningTypeSchema,
+  currentStep: z.number().default(0),
+  responses: z.array(wizardResponseSchema),
+  createdAt: z.date(),
+  completedAt: z.date().optional(),
+  generatedFactPattern: z.string().optional(),
+});
+
+export type WizardStep = z.infer<typeof wizardStepSchema>;
+export type WizardResponse = z.infer<typeof wizardResponseSchema>;
+export type WizardSession = z.infer<typeof wizardSessionSchema>;
+export type InsertWizardSession = Omit<WizardSession, "id" | "createdAt">;
