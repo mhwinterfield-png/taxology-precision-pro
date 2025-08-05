@@ -1,0 +1,161 @@
+REPLIT AGENT INSTRUCTIONS — TAXOLOGY PRECISION PRO MVP
+Project URL: https://2f8c6e5c-b28b-43cf-b423-95a9928d2cb8-00-1ntgpa84y3xpx.picard.replit.dev/
+
+🎯 OBJECTIVE
+Finalize the MVP for Taxology Precision Pro to ensure the app is professional, polished, and ready for backend integration on Netlify. This includes visual UI overhaul, functional corrections, and preparing clean frontend code for export.
+
+⚠️ CRITICAL: DO NOT REBUILD FROM SCRATCH
+UPDATE the existing code only. The current structure should be modified, not recreated.
+
+🔥 PRIORITY LEVELS
+🚨 CRITICAL (Fix First):
+
+Item 2: Dropdown Logic Fix (prevents crashes)
+Item 4: Results Summary Screen (core functionality)
+Item 5: JSON Schema Integration (prevents runtime errors)
+
+🎯 HIGH PRIORITY:
+
+Item 1: UI/Visual Design Overhaul
+Item 3: Concept Module Selection Screen
+
+📋 NICE TO HAVE:
+
+Additional polish and refinements
+
+
+🔧 REQUIRED TASKS
+1. UI/Visual Design Overhaul (Dribbble-Grade SaaS Aesthetic)
+The current UI is too basic. Transform it to match high-end SaaS dashboards found on Dribbble (finance, legal, tax platforms).
+ComponentSpecificationHeader BarBackground: #1E40AF, subtle drop shadow: 0 2px 4px rgba(0,0,0,0.1)Progress Stepper5-step horizontal stepper. Completed: #10B981 (green check), Current: #1E40AF (filled), Upcoming: outlinedPage Background#F9FAFB for subtle contrastForm CardsWhite #FFFFFF, border-radius: 8px, shadow: 0 1px 3px rgba(0,0,0,0.05), padding: 24pxInputs/DropdownsBorder-radius: 6px, default border: #D1D5DB, focus border: #1E40AFPrimary ButtonsGradient: #1E40AF → #2563EB, white text, border-radius: 20px, hover elevationSecondary ButtonsBorder: #1E40AF, text: #1E40AF, hover background: #F9FAFBResult CardsIndividual cards for each selection, white background, shadow, clean spacing
+2. Dropdown Logic Overhaul (CRITICAL - Prevents Crashes)
+Current Problem: Hard-coded dropdowns cause crashes (e.g., "AMT Mitigation" selection)
+Solution:
+
+Wire both dropdowns dynamically using the JSON Schema (Item 5)
+Engagement Scopes pulls from engagementScopes[].name
+On Scope selection, populate Planning Objectives from selected scope's objectives[] array
+Remove ALL hard-coded dropdown options
+Add error handling for dropdown selections
+
+3. Concept Module Selection Screen (New Screen)
+After Planning Objectives selection:
+
+Display Concept Modules as checkbox list from selected scope's modules[] array
+Allow multiple selections
+"Continue" button proceeds to Fact Pattern input
+Selected modules must carry through to Results Summary
+
+4. Results Summary Screen (Placeholder Response Simulation)
+Must Display:
+
+Selected Engagement Scope (clean label + value display)
+Selected Planning Objectives (bulleted list)
+Selected Concept Modules with download buttons (styled as primary buttons)
+"Download Dynamic Report" button (placeholder, primary button style)
+"Run Advanced AI Analysis (Coming Soon)" button (disabled, secondary outline style)
+
+Use this mock data structure for testing:
+json{
+  "selectedScope": "Individual Tax Planning",
+  "planningObjectives": [
+    "Credits vs Deductions Optimization", 
+    "AMT Mitigation"
+  ],
+  "conceptModules": [
+    {
+      "name": "Credits vs Deductions Explainer",
+      "downloadUrl": "/downloads/credits-vs-deductions.pdf"
+    },
+    {
+      "name": "AMT Mitigation Flowchart", 
+      "downloadUrl": "/downloads/amt-mitigation.pdf"
+    }
+  ]
+}
+5. JSON Schema Integration (CRITICAL)
+Embed this JSON data structure in your JavaScript:
+json{
+  "engagementScopes": [
+    {
+      "id": "individual-tax",
+      "name": "Individual Tax Planning", 
+      "objectives": [
+        "Credits vs Deductions Optimization",
+        "Capital Gains & Loss Harvesting",
+        "Retirement Contribution Strategies",
+        "Charitable Giving Strategies", 
+        "AMT Mitigation",
+        "State Residency Planning"
+      ],
+      "modules": [
+        "What is the 1040 Form?",
+        "Credits vs Deductions Explainer",
+        "Capital Gains Overview", 
+        "Home Office Deduction Guide"
+      ]
+    },
+    {
+      "id": "business-structuring",
+      "name": "Business Tax & Structuring",
+      "objectives": [
+        "Entity Type Selection (LLC vs S Corp vs C Corp)",
+        "Owner Salary vs Distribution Planning", 
+        "QSBS Qualification Strategy",
+        "Succession Planning Pathways",
+        "NOL Carryforward Analysis"
+      ],
+      "modules": [
+        "Entity Comparison Chart",
+        "QSBS Benefits Overview",
+        "Owner Compensation Guide"
+      ]
+    },
+    {
+      "id": "estate-planning", 
+      "name": "Estate Planning",
+      "objectives": [
+        "Trust vs Will Selection",
+        "Probate Avoidance Strategies",
+        "Estate Tax Exemption Portability",
+        "Step-Up Basis Education",
+        "Trust Structures Overview"
+      ],
+      "modules": [
+        "What is a Trust?", 
+        "Trust vs Probate Savings Infographic",
+        "Revocable vs Irrevocable Trusts"
+      ]
+    },
+    {
+      "id": "bankruptcy-tax",
+      "name": "Bankruptcy & Insolvency Tax",
+      "objectives": [
+        "Debt Cancellation (CODI) Review",
+        "Bankruptcy Attribute Reduction Planning",
+        "Insolvency Test Qualification"
+      ],
+      "modules": [
+        "CODI Exclusion Flowchart",
+        "Bankruptcy Tax Attributes Overview"
+      ]
+    }
+  ]
+}
+
+🧪 TESTING REQUIREMENTS
+Before considering complete, verify:
+☐ No crashes when selecting ANY dropdown option
+☐ All 5 visual steps display with progress indicators
+☐ Dropdown filtering works: Scope selection → filtered Objectives
+☐ Concept Module checkboxes populate from selected scope
+☐ Results Summary displays all user selections
+☐ Selected modules show with download buttons
+☐ UI looks professional on desktop and mobile
+☐ Fact Pattern textarea accepts 10,000+ characters
+
+🎯 SUCCESS CRITERIA
+Visual Quality: Should look indistinguishable from premium SaaS tax software
+Functionality: Complete user flow without crashes or errors
+Export Ready: Clean, organized code ready for Netlify deployment
+Professional Feel: A tax professional should immediately understand and trust the interface

@@ -1,177 +1,71 @@
 {
-  "scopes": [
+  "engagementScopes": [
     {
-      "value": "individual-tax",
-      "label": "Individual Tax",
-      "description": "Personal income tax optimization and planning strategies"
+      "id": "individual-tax",
+      "name": "Individual Tax Planning",
+      "description": "Comprehensive tax planning for individuals and families",
+      "objectives": [
+        "Credits vs Deductions Optimization",
+        "Capital Gains & Loss Harvesting",
+        "Retirement Contribution Strategies",
+        "Charitable Giving Strategies", 
+        "AMT Mitigation",
+        "State Residency Planning"
+      ],
+      "modules": [
+        "What is the 1040 Form?",
+        "Credits vs Deductions Explainer",
+        "Capital Gains Overview", 
+        "Home Office Deduction Guide"
+      ]
     },
     {
-      "value": "business-structuring",
-      "label": "Business Structuring", 
-      "description": "Entity selection, corporate tax strategies, and business optimization"
+      "id": "business-structuring",
+      "name": "Business Tax & Structuring",
+      "description": "Tax optimization strategies for businesses and entity selection",
+      "objectives": [
+        "Entity Type Selection (LLC vs S Corp vs C Corp)",
+        "Owner Salary vs Distribution Planning", 
+        "QSBS Qualification Strategy",
+        "Succession Planning Pathways",
+        "NOL Carryforward Analysis"
+      ],
+      "modules": [
+        "Entity Comparison Chart",
+        "QSBS Benefits Overview",
+        "Owner Compensation Guide"
+      ]
     },
     {
-      "value": "estate-planning",
-      "label": "Estate Planning",
-      "description": "Wealth transfer, succession planning, and estate tax strategies"
+      "id": "estate-planning", 
+      "name": "Estate Planning",
+      "description": "Wealth transfer and estate tax minimization strategies",
+      "objectives": [
+        "Trust vs Will Selection",
+        "Probate Avoidance Strategies",
+        "Estate Tax Exemption Portability",
+        "Step-Up Basis Education",
+        "Trust Structures Overview"
+      ],
+      "modules": [
+        "What is a Trust?", 
+        "Trust vs Probate Savings Infographic",
+        "Revocable vs Irrevocable Trusts"
+      ]
     },
     {
-      "value": "bankruptcy",
-      "label": "Bankruptcy",
-      "description": "Tax implications of debt restructuring and bankruptcy proceedings"
-    }
-  ],
-  "objectives": {
-    "individual-tax": [
-      {
-        "value": "amt-mitigation",
-        "label": "AMT Mitigation",
-        "description": "Alternative Minimum Tax planning and avoidance strategies"
-      },
-      {
-        "value": "state-residency-planning",
-        "label": "State Residency Planning", 
-        "description": "Multi-state tax planning and residency optimization"
-      },
-      {
-        "value": "retirement-contribution-strategies",
-        "label": "Retirement Contribution Strategies",
-        "description": "Maximize retirement account contributions and tax benefits"
-      },
-      {
-        "value": "income-optimization",
-        "label": "Income Tax Optimization",
-        "description": "Minimize current year tax liability through strategic planning"
-      },
-      {
-        "value": "investment-planning",
-        "label": "Investment Tax Planning",
-        "description": "Capital gains management and investment structure optimization"
-      }
-    ],
-    "business-structuring": [
-      {
-        "value": "qsbs-planning",
-        "label": "QSBS Planning",
-        "description": "Qualified Small Business Stock tax planning and optimization"
-      },
-      {
-        "value": "entity-selection",
-        "label": "Entity Selection & Formation",
-        "description": "Choose optimal business structure for tax efficiency"
-      },
-      {
-        "value": "transaction-analysis",
-        "label": "Transaction Tax Analysis",
-        "description": "Analyze tax implications of business transactions"
-      },
-      {
-        "value": "succession-planning",
-        "label": "Business Succession Planning",
-        "description": "Plan ownership transfers and exit strategies"
-      },
-      {
-        "value": "compensation-planning",
-        "label": "Executive Compensation Planning",
-        "description": "Optimize executive and owner compensation structures"
-      }
-    ],
-    "estate-planning": [
-      {
-        "value": "wealth-transfer",
-        "label": "Wealth Transfer Strategies",
-        "description": "Minimize transfer taxes while preserving family wealth"
-      },
-      {
-        "value": "trust-planning",
-        "label": "Trust & Estate Planning",
-        "description": "Design and implement trust structures for tax efficiency"
-      },
-      {
-        "value": "valuation-discounts",
-        "label": "Valuation & Discount Planning",
-        "description": "Utilize valuation discounts for transfer tax savings"
-      },
-      {
-        "value": "generation-skipping",
-        "label": "Generation-Skipping Strategies",
-        "description": "Multi-generational wealth transfer planning"
-      }
-    ],
-    "bankruptcy": [
-      {
-        "value": "discharge-planning",
-        "label": "Discharge Tax Planning",
-        "description": "Manage tax consequences of debt discharge"
-      },
-      {
-        "value": "asset-protection",
-        "label": "Asset Protection Strategies",
-        "description": "Protect assets while managing tax implications"
-      },
-      {
-        "value": "restructuring-analysis",
-        "label": "Debt Restructuring Analysis",
-        "description": "Analyze tax implications of debt modifications"
-      }
-    ]
-  },
-  "modules": [
-    {
-      "id": "section-199a",
-      "title": "Section 199A QBI Deduction",
-      "description": "Qualified Business Income deduction strategies and planning",
-      "applicableScopes": ["individual-tax", "business-structuring"],
-      "filename": "section-199a-qbi-guide.pdf"
-    },
-    {
-      "id": "entity-selection",
-      "title": "Entity Selection Guide",
-      "description": "Comprehensive analysis of business entity tax implications",
-      "applicableScopes": ["business-structuring"],
-      "filename": "entity-selection-guide.pdf"
-    },
-    {
-      "id": "estate-tax-planning",
-      "title": "Estate Tax Planning Strategies",
-      "description": "Advanced estate and gift tax planning techniques",
-      "applicableScopes": ["estate-planning"],
-      "filename": "estate-tax-strategies.pdf"
-    },
-    {
-      "id": "charitable-deductions",
-      "title": "Charitable Giving Strategies",
-      "description": "Tax-efficient charitable contribution methods",
-      "applicableScopes": ["individual-tax", "estate-planning"],
-      "filename": "charitable-giving-guide.pdf"
-    },
-    {
-      "id": "retirement-distributions",
-      "title": "Retirement Distribution Planning",
-      "description": "Optimize retirement account distributions and conversions",
-      "applicableScopes": ["individual-tax"],
-      "filename": "retirement-planning-guide.pdf"
-    },
-    {
-      "id": "business-valuations",
-      "title": "Business Valuation for Tax Planning",
-      "description": "Valuation strategies for estate and gift tax planning",
-      "applicableScopes": ["business-structuring", "estate-planning"],
-      "filename": "business-valuation-guide.pdf"
-    },
-    {
-      "id": "debt-discharge",
-      "title": "Debt Discharge Tax Consequences",
-      "description": "Managing tax implications of debt forgiveness",
-      "applicableScopes": ["bankruptcy"],
-      "filename": "debt-discharge-guide.pdf"
-    },
-    {
-      "id": "trust-taxation",
-      "title": "Trust & Estate Taxation",
-      "description": "Tax planning for trusts and estates",
-      "applicableScopes": ["estate-planning"],
-      "filename": "trust-taxation-guide.pdf"
+      "id": "bankruptcy-tax",
+      "name": "Bankruptcy & Insolvency Tax",
+      "description": "Tax issues in bankruptcy and insolvency situations",
+      "objectives": [
+        "Debt Cancellation (CODI) Review",
+        "Bankruptcy Attribute Reduction Planning",
+        "Insolvency Test Qualification"
+      ],
+      "modules": [
+        "CODI Exclusion Flowchart",
+        "Bankruptcy Tax Attributes Overview"
+      ]
     }
   ]
 }
