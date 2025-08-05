@@ -1,35 +1,19 @@
-import { FactPatternForm } from "@/components/fact-pattern-form";
+import { TaxologyPrecisionFlow } from "@/components/taxology-precision-flow";
 import { DocumentPreview } from "@/components/document-preview";
 import { FeaturesShowcase } from "@/components/features-showcase";
 import { ContentTemplates } from "@/components/content-templates";
-import { TaxWizard } from "@/components/tax-wizard";
-import { WizardLauncher } from "@/components/wizard-launcher";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Wand2, FileText, ArrowRight } from "lucide-react";
+import { Sparkles, FileText, Users, Building, Heart, AlertTriangle } from "lucide-react";
 import { useState } from "react";
-import type { TaxCategory, PlanningType } from "@shared/schema";
-
-type InputMode = "form" | "wizard";
 
 export default function Home() {
-  const [generatedDocument, setGeneratedDocument] = useState<any>(null);
-  const [inputMode, setInputMode] = useState<InputMode>("form");
-  const [wizardCategory, setWizardCategory] = useState<TaxCategory | null>(null);
-  const [wizardPlanningType, setWizardPlanningType] = useState<PlanningType | null>(null);
+  const [completedReport, setCompletedReport] = useState<any>(null);
+  const [showFeatures, setShowFeatures] = useState(false);
 
-  const handleWizardComplete = (factPattern: string, category: TaxCategory, planningType: PlanningType) => {
-    // Switch back to form mode with the generated fact pattern
-    setInputMode("form");
-    // You can pass the fact pattern to the form component
-    setGeneratedDocument({ factPattern, category, planningType });
-  };
-
-  const handleStartWizard = (category: TaxCategory, planningType: PlanningType) => {
-    setWizardCategory(category);
-    setWizardPlanningType(planningType);
-    setInputMode("wizard");
+  const handleReportComplete = (reportData: any) => {
+    setCompletedReport(reportData);
   };
 
   return (
@@ -40,8 +24,8 @@ export default function Home() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <h1 className="text-2xl font-bold text-blue-900">Taxology Blueprint</h1>
-                <p className="text-sm text-gray-600">Professional Tax Planning Documents</p>
+                <h1 className="text-2xl font-bold text-blue-900">Taxology Precision Pro</h1>
+                <p className="text-sm text-gray-600">Modular Tax & Estate Planning System</p>
               </div>
             </div>
             <div className="flex items-center space-x-4">
@@ -59,85 +43,77 @@ export default function Home() {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* App Header */}
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Generate Tax Planning Document</h2>
-          <p className="text-lg text-gray-600">Input your tax scenario to generate a comprehensive professional report with visual aids and expert explanations.</p>
+        <div className="mb-8 text-center">
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">Taxology Precision Pro</h2>
+          <p className="text-xl text-gray-600 mb-6">Modular Tax & Estate Planning System</p>
+          
+          {/* Key Features */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <Card className="bg-blue-50 border-blue-200">
+              <CardContent className="p-4 text-center">
+                <Users className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-gray-900 mb-1">Individual Tax</h3>
+                <p className="text-sm text-gray-600">Personal tax optimization</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-green-50 border-green-200">
+              <CardContent className="p-4 text-center">
+                <Building className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-gray-900 mb-1">Business Tax</h3>
+                <p className="text-sm text-gray-600">Entity & transaction planning</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-purple-50 border-purple-200">
+              <CardContent className="p-4 text-center">
+                <Heart className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-gray-900 mb-1">Estate Planning</h3>
+                <p className="text-sm text-gray-600">Wealth transfer strategies</p>
+              </CardContent>
+            </Card>
+            <Card className="bg-orange-50 border-orange-200">
+              <CardContent className="p-4 text-center">
+                <AlertTriangle className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-gray-900 mb-1">Bankruptcy</h3>
+                <p className="text-sm text-gray-600">Insolvency planning</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="flex justify-center space-x-4 mb-8">
+            <Badge variant="outline" className="text-sm px-4 py-2">
+              <Sparkles className="h-4 w-4 mr-2" />
+              Professional Grade
+            </Badge>
+            <Badge variant="outline" className="text-sm px-4 py-2">
+              <FileText className="h-4 w-4 mr-2" />
+              Modular PDF Reports
+            </Badge>
+          </div>
         </div>
 
-        {/* Mode Selection */}
-        {inputMode === "form" && (
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <Wand2 className="h-5 w-5 text-blue-600" />
-                <span>Try Our Interactive Tax Planning Wizard</span>
-                <Badge variant="secondary" className="bg-blue-100 text-blue-700">New</Badge>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-3">
-                  <h4 className="font-medium text-gray-900">Why Use the Wizard?</h4>
-                  <ul className="space-y-2 text-sm text-gray-600">
-                    <li className="flex items-start space-x-2">
-                      <ArrowRight className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                      <span>Step-by-step guided questions</span>
-                    </li>
-                    <li className="flex items-start space-x-2">
-                      <ArrowRight className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                      <span>Auto-generates comprehensive fact patterns</span>
-                    </li>
-                    <li className="flex items-start space-x-2">
-                      <ArrowRight className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                      <span>Tailored to specific tax scenarios</span>
-                    </li>
-                    <li className="flex items-start space-x-2">
-                      <ArrowRight className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                      <span>Perfect for complex planning situations</span>
-                    </li>
-                  </ul>
-                </div>
-                <div className="flex flex-col justify-center">
-                  <p className="text-sm text-gray-600 mb-4">
-                    Let our intelligent wizard guide you through targeted questions to create a comprehensive fact pattern automatically.
-                  </p>
-                  <WizardLauncher onStartWizard={handleStartWizard} />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        )}
+        {/* Main Flow */}
+        <TaxologyPrecisionFlow onComplete={handleReportComplete} />
 
-        {/* Form Mode */}
-        {inputMode === "form" && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Input Section */}
-            <FactPatternForm 
-              onDocumentGenerated={setGeneratedDocument}
-              onStartWizard={handleStartWizard}
-            />
+        {/* Features Section - Show when not in active flow */}
+        {!completedReport && (
+          <div className="mt-16">
+            <div className="text-center mb-8">
+              <Button
+                onClick={() => setShowFeatures(!showFeatures)}
+                variant="outline"
+                className="text-blue-600 border-blue-200 hover:bg-blue-50"
+              >
+                {showFeatures ? "Hide" : "Show"} Additional Features
+              </Button>
+            </div>
             
-            {/* Preview Section */}
-            <DocumentPreview document={generatedDocument} />
+            {showFeatures && (
+              <>
+                <FeaturesShowcase />
+                <ContentTemplates />
+              </>
+            )}
           </div>
-        )}
-
-        {/* Wizard Mode */}
-        {inputMode === "wizard" && wizardCategory && wizardPlanningType && (
-          <TaxWizard
-            category={wizardCategory}
-            planningType={wizardPlanningType}
-            onComplete={handleWizardComplete}
-            onCancel={() => setInputMode("form")}
-          />
-        )}
-
-        {/* Additional Features Section - Only show in form mode */}
-        {inputMode === "form" && (
-          <>
-            <FeaturesShowcase />
-            <ContentTemplates />
-          </>
         )}
       </div>
 

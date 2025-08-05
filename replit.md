@@ -1,16 +1,20 @@
-# Taxology Blueprint
+# Taxology Precision Pro
 
 ## Overview
 
-Taxology Blueprint is a full-stack web application that generates professional tax planning documents from user-provided fact patterns. The application transforms general tax scenarios into comprehensive, educational reports featuring visual aids, IRS references, and modular content explanations. Built with React frontend and Express backend, it uses a content engine to dynamically select relevant tax modules and assembles them into polished PDF documents suitable for professional consulting environments.
+Taxology Precision Pro is a professional-grade modular tax and estate planning system designed for tax professionals. The application guides users through a 5-step progressive workflow: Engagement Scope Selection → Planning Objectives → Concept Module Selection → Detailed Fact Pattern Input → Results Summary with downloadable PDFs. Built with React frontend and Express backend, it features dynamic dropdown filtering, 10,000-character fact pattern input, and modular PDF downloads for comprehensive client reports.
 
-## Recent Changes (August 3, 2025)
+## Recent Changes (August 4, 2025)
 
-✓ Enhanced user interface with separate dropdowns for tax categories and planning types
-✓ Fixed Chrome/Puppeteer installation for reliable PDF generation
-✓ Added comprehensive planning type selection (Transaction Analysis, Strategic Planning, etc.)
-✓ Improved API endpoints with dual categorization system
-✓ Professional form validation and user experience enhancements
+✓ MAJOR TRANSFORMATION: Converted from Taxology Blueprint to Taxology Precision Pro
+✓ CRITICAL FIX: Expanded fact pattern input from 2,000 to 10,000 characters with 10-line visible textarea
+✓ CRITICAL FIX: Restructured dropdowns from "Tax Planning Category/Planning Type" to "Engagement Scope/Planning Objectives"
+✓ NEW: 5-step progressive workflow with visual progress indicators
+✓ NEW: Dynamic dropdown filtering - Planning Objectives filter based on selected Engagement Scope
+✓ NEW: Concept Module selection system with checkbox interface
+✓ NEW: Professional SaaS-style UI with step indicators and clean card-based design
+✓ NEW: Results Summary screen with module download buttons and placeholder "Download Dynamic Report"
+✓ NEW: Scoped module system - modules appear only for applicable engagement scopes
 
 ## User Preferences
 

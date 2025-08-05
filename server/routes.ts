@@ -131,6 +131,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json(planningTypes);
   });
 
+  // Get dropdown data for Taxology Precision Pro
+  app.get("/api/dropdown-data", async (req, res) => {
+    try {
+      const dropdownDataPath = path.join(process.cwd(), "server", "data", "dropdown-data.json");
+      const dropdownData = JSON.parse(fs.readFileSync(dropdownDataPath, "utf-8"));
+      res.json(dropdownData);
+    } catch (error) {
+      console.error("Failed to load dropdown data:", error);
+      res.status(500).json({ message: "Failed to load dropdown data" });
+    }
+  });
+
+  // Download concept module PDFs
+  app.get("/api/download/module/:moduleId", async (req, res) => {
+    try {
+      const { moduleId } = req.params;
+      
+      // For now, serve placeholder PDFs or create simple text-based PDFs
+      const moduleData = {
+        "section-199a": "Section 199A QBI Deduction Guide - Comprehensive analysis of qualified business income deduction strategies.",
+        "entity-selection": "Entity Selection Guide - Complete comparison of business entity tax implications and optimization strategies.",
+        "estate-tax-planning": "Estate Tax Planning Strategies - Advanced techniques for minimizing estate and gift taxes.",
+        "charitable-deductions": "Charitable Giving Strategies - Tax-efficient methods for charitable contributions and planning.",
+        "retirement-distributions": "Retirement Distribution Planning - Optimize retirement account distributions and tax management.",
+        "business-valuations": "Business Valuation for Tax Planning - Valuation strategies for estate and gift tax purposes.",
+        "debt-discharge": "Debt Discharge Tax Consequences - Managing tax implications of debt forgiveness and restructuring.",
+        "trust-taxation": "Trust & Estate Taxation - Comprehensive guide to trust and estate tax planning."
+      };
+
+      const content = moduleData[moduleId as keyof typeof moduleData] || "Tax Planning Guide";
+      
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `attachment; filename="${moduleId}-guide.pdf"`);
+      
+      // Send a simple text response (in a real implementation, this would be a PDF)
+      res.send(`PDF Content for ${moduleId}: ${content}`);
+    } catch (error) {
+      console.error("Failed to download module:", error);
+      res.status(500).json({ message: "Failed to download module" });
+    }
+  });
+
   // Wizard API routes
   
   // Start a new wizard session

@@ -1,0 +1,133 @@
+# REPLIT AGENT INSTRUCTION SCRIPT — TAXOLOGY PRECISION PRO
+
+**Project URL:**
+https://2f8c6e5c-b28b-43cf-b423-95a9928d2cb8-00-1ntgpa84y3xpx.picard.replit.dev/
+
+---
+
+## Project Objective
+
+This is a Modular Tax & Estate Planning Prototype designed for tax professionals.
+The app must:
+1. Allow users to select an Engagement Scope (e.g., Individual Tax, Business, Estate, Bankruptcy)
+2. Select relevant Planning Objectives within that scope
+3. Choose Concept Modules (PDF attachments) to include in a client report
+4. Input a detailed Fact Pattern
+5. Present a Results Summary Screen with download links for the selected Concept Modules and a simulated "Dynamic Report Download" button
+
+---
+
+## PRIORITY LEVELS
+
+**CRITICAL (Must Fix):** Items 1, 2, 5
+**HIGH PRIORITY:** Items 3, 4  
+**NICE TO HAVE:** Item 6
+
+---
+
+## Key Fixes & Corrections to Existing Build (You MUST Update These)
+
+### 1. Fact Pattern Input Field (CRITICAL)
+**Current Problem:**
+The Fact Pattern input field is limited to ~2,000 characters and is too small on-screen.
+
+**Fix Instructions:**
+- Increase character limit to 10,000 characters (1,500–2,000 words capacity)
+- Expand the visible textarea box to 10 visible lines, with scrollability
+- Add a header label above it: "Detailed Fact Pattern Input (up to 10,000 characters)"
+- Add helper text beneath: "Enter the client's full scenario here, including assets, entities, tax issues, and any relevant facts for analysis."
+
+### 2. Dropdown Structure Fix (CRITICAL)
+**Current Problem:**
+The existing dropdowns labeled "Tax Planning Category" and "Planning Type" are not logically structured and mix scope types with strategies.
+
+**Fix Instructions:**
+- Rename "Tax Planning Category" to "Engagement Scope"
+- Rename "Planning Type" to "Planning Objectives"
+- Load both dropdowns dynamically from provided JSON schema (dropdown-data.json)
+- When a user selects an Engagement Scope, filter Planning Objectives relevant to that scope only
+- Remove any hard-coded options
+- **JSON Structure:** `{scopes: [...], objectives: {...}, modules: [...]}`
+
+### 3. Concept Module Selection (HIGH PRIORITY)
+**Current Problem:**
+The system lacks a Concept Module selection step after Planning Objectives.
+
+**Fix Instructions:**
+- After Objectives are selected, display a list of Concept Modules (checkbox list)
+- Each module represents a static PDF file that will be uploaded
+- After submission, show download buttons on the Results Summary screen for each selected Concept Module
+
+### 4. UI/Visual Design Enhancements (HIGH PRIORITY)
+**Current Problem:**
+The interface is currently basic and uninspiring. This must be a professional-grade, visually appealing SaaS-style layout.
+
+**Fix Instructions:**
+- **UI Reference:** Look for "financial dashboard" or "SaaS onboarding flow" designs on Dribbble
+- **Key Elements:** Clean cards, progress indicators, professional color scheme (blues/grays), proper spacing
+- Apply clean typography, section spacing, button styling (rounded corners, hover states)
+- Structure the user flow as clear progressive steps:
+  1. Scope Selection →
+  2. Objectives Selection →
+  3. Concept Modules Selection →
+  4. Fact Pattern Input →
+  5. Results Summary Screen
+- Add visual progress indicators (e.g., "Step 1 of 5")
+
+### 5. Results Summary Screen Corrections (CRITICAL)
+**Expected Functionality:**
+After user completes Fact Pattern input:
+- Display selected Engagement Scope, Objectives, and Concept Modules
+- Show download buttons for selected Concept Modules (linked to uploaded PDFs)
+- Include a simulated "Download Dynamic Report" button (this doesn't need to function yet—just place it in the UI)
+- Below downloads, add a placeholder button: "Run Advanced AI Analysis (Coming Soon)" — this is for future Claude integration
+
+### 6. Placeholder PDF Files (NICE TO HAVE)
+- Placeholder PDFs for Concept Modules will be uploaded
+- Wire these PDFs to the Concept Module selections for testing downloads
+- You do not need to build file upload logic—just link existing files for now
+
+---
+
+## CRITICAL: You MUST Start from the Existing Build
+
+**DO NOT** rebuild from scratch.
+The following items already exist and must be adjusted, not recreated:
+- The Fact Pattern Input (just needs expansion)
+- The two dropdowns (need to be restructured and wired dynamically)
+- The Results Screen (needs module download logic and UI polish)
+
+---
+
+## TESTING CHECKLIST
+
+☐ Fact pattern accepts 10,000+ characters
+☐ Dropdown filtering works (scope → objectives)
+☐ All 5 steps flow smoothly
+☐ Download buttons appear for selected modules
+☐ UI looks professional on desktop/mobile
+☐ Progress indicators show current step
+
+---
+
+## SUCCESS CRITERIA
+
+A tax professional should be able to complete the entire flow in under 3 minutes and immediately understand each step's purpose.
+
+---
+
+## Project Name for Workspace
+
+**Taxology Precision Pro — Modular Planning Prototype (Live URL Edits Required)**
+
+---
+
+## Focus Areas
+1. **Functionality Corrections** (Dropdown Logic, Inputs, Downloads)
+2. **Visual Presentation** (Professional SaaS-grade UI)
+3. **DO NOT** build backend logic (AI processing, dynamic PDF assembly)—this is Phase 2 post-Replit
+
+---
+
+## Next Steps
+The JSON schema for dropdown data (dropdown-data.json) will be provided separately to wire into the dynamic dropdown functionality.
