@@ -369,6 +369,14 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     <p className="text-gray-600 text-lg">
                       Choose specialized PDF guides for your engagement
                     </p>
+                    <div className="mt-4 p-3 bg-blue-50 rounded-lg">
+                      <p className="text-blue-800 font-medium">
+                        📋 SCROLL DOWN to see {conceptModules.length} available concept modules below
+                      </p>
+                      <p className="text-blue-600 text-sm mt-1">
+                        You must select at least 1 module to continue to the next step
+                      </p>
+                    </div>
                   </div>
                 </CardHeader>
                 <CardContent style={{ padding: '24px' }}>
@@ -377,6 +385,13 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     name="conceptModules"
                     render={({ field }) => (
                       <FormItem>
+                        <div className="mb-4 p-3 bg-yellow-100 rounded border-2 border-yellow-400">
+                          <h4 className="font-bold text-yellow-800 mb-2">🔍 DEBUG: Concept Modules Section</h4>
+                          <p className="text-yellow-700">
+                            Rendering {conceptModules.length} modules. Selected: {field.value?.length || 0}
+                          </p>
+                        </div>
+                        
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           {conceptModules.map((module, index) => {
                             const isSelected = field.value?.includes(module) || false;
