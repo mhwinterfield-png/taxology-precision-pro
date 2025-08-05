@@ -231,11 +231,13 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
             <Button
               onClick={() => {
                 console.log('Emergency button clicked!');
+                // Set a default engagement scope and advance
+                form.setValue("engagementScope", "individual-tax");
                 setCurrentStep(1);
               }}
               className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 text-xl font-bold"
             >
-              🔥 EMERGENCY NEXT STEP BUTTON
+              🔥 EMERGENCY NEXT STEP BUTTON (Auto-select Individual Tax)
             </Button>
           </div>
         )}
@@ -360,36 +362,45 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                   )}
                 />
 
-                {/* Navigation for Step 0 - ALWAYS VISIBLE - DEBUGGING */}
+                {/* Navigation for Step 0 - FIXED AND PROMINENT */}
                 <div 
-                  className="flex justify-between items-center pt-8 mt-8 border-t-2 border-blue-100 bg-yellow-100 p-6 rounded-lg"
+                  className="flex justify-between items-center pt-8 mt-8 border-t-2 border-blue-100 bg-gray-50 p-6 rounded-lg"
                   style={{ 
-                    backgroundColor: '#FEF3C7',
-                    border: '3px solid #F59E0B',
-                    marginTop: '32px',
-                    paddingTop: '32px',
-                    minHeight: '100px'
+                    backgroundColor: '#F9FAFB',
+                    border: '2px solid #BFDBFE',
+                    marginTop: '24px',
+                    paddingTop: '24px'
                   }}
                 >
-                  <div className="text-gray-700 font-bold text-lg">
-                    DEBUG: Step 1 of 5 - CurrentStep: {currentStep}
+                  <div className="text-gray-600 font-medium">
+                    Step 1 of 5 • Select engagement scope to continue
                   </div>
                   <Button
                     type="button"
                     onClick={() => {
-                      console.log('Next button clicked, current step:', currentStep);
-                      nextStep();
+                      const selectedScope = form.getValues("engagementScope");
+                      console.log('Continue button clicked, scope:', selectedScope);
+                      if (selectedScope) {
+                        setCurrentStep(1);
+                      } else {
+                        toast({
+                          title: "Selection Required",
+                          description: "Please select an engagement scope to continue.",
+                          variant: "destructive"
+                        });
+                      }
                     }}
                     disabled={!form.getValues("engagementScope")}
-                    className="text-white px-10 py-4 text-xl font-bold shadow-xl"
+                    className="text-white px-8 py-3 text-lg font-semibold shadow-lg transition-all duration-200"
                     style={{ 
-                      background: 'linear-gradient(135deg, #DC2626 0%, #EF4444 100%)',
-                      borderRadius: '12px',
-                      border: '3px solid #991B1B'
+                      background: form.getValues("engagementScope") 
+                        ? 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)'
+                        : 'linear-gradient(135deg, #9CA3AF 0%, #6B7280 100%)',
+                      borderRadius: '8px'
                     }}
                   >
-                    🚀 Continue to Planning Objectives (Scope: {form.getValues("engagementScope") || "NONE"})
-                    <ArrowRight className="h-6 w-6 ml-3" />
+                    Continue to Planning Objectives
+                    <ArrowRight className="h-5 w-5 ml-2" />
                   </Button>
                 </div>
               </CardContent>
@@ -405,12 +416,15 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                     Select Planning Objectives
                   </CardTitle>
                   <p className="text-gray-600 text-lg">
-                    Choose specific objectives within your {selectedScopeData?.name} engagement
+                    Choose specific objectives within your {selectedScopeData?.name || "UNKNOWN"} engagement
                   </p>
-                  <div className="mt-4">
+                  <div className="mt-4 space-y-2">
                     <Badge variant="outline" className="px-4 py-2" style={{ color: '#1E40AF', borderColor: '#BFDBFE', backgroundColor: '#EBF4FF' }}>
                       {availableObjectives.length} objectives available
                     </Badge>
+                    <div className="text-sm text-gray-500">
+                      DEBUG: currentScope="{currentScope}", selectedScopeData={selectedScopeData ? "found" : "NOT FOUND"}
+                    </div>
                   </div>
                 </div>
               </CardHeader>
