@@ -215,6 +215,31 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
       </div>
 
       <div className="max-w-5xl mx-auto px-6 py-8">
+        
+        {/* EMERGENCY NAVIGATION TEST - SHOULD BE VISIBLE AT TOP */}
+        {currentStep === 0 && (
+          <div 
+            className="mb-8 p-8 rounded-lg text-center"
+            style={{ 
+              backgroundColor: '#FEE2E2',
+              border: '5px solid #DC2626',
+              marginBottom: '32px'
+            }}
+          >
+            <h2 className="text-2xl font-bold text-red-800 mb-4">🚨 EMERGENCY NAVIGATION TEST</h2>
+            <p className="text-red-700 mb-4">This should be visible at the top. CurrentStep: {currentStep}</p>
+            <Button
+              onClick={() => {
+                console.log('Emergency button clicked!');
+                setCurrentStep(1);
+              }}
+              className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 text-xl font-bold"
+            >
+              🔥 EMERGENCY NEXT STEP BUTTON
+            </Button>
+          </div>
+        )}
+        
         {/* Professional Progress Stepper */}
         <Card className="mb-8 bg-white border-0" style={{ borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
           <CardContent style={{ padding: '24px' }}>
