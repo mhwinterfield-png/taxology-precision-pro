@@ -48,6 +48,7 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
   const [currentStep, setCurrentStep] = useState(0);
   const [characterCount, setCharacterCount] = useState(0);
   const [selectedScope, setSelectedScope] = useState<string>("");
+  const [completedReport, setCompletedReport] = useState<any>(null);
 
   // Fetch dropdown data
   const { data: dropdownData, isLoading: dataLoading } = useQuery({
@@ -82,24 +83,26 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
   // Generate final report
   const generateReportMutation = useMutation({
     mutationFn: async (data: TaxologyFlowData) => {
-      // Simulate API call for report generation
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      return {
-        success: true,
-        reportId: `RPT-${Date.now()}`,
-        selectedData: data,
-        downloadUrls: data.conceptModules.map(moduleId => ({
-          moduleId,
-          downloadUrl: `/api/download/module/${moduleId}`,
-          title: dropdownData?.modules.find((m: any) => m.id === moduleId)?.title || moduleId
-        }))
-      };
+      const response = await fetch('/api/generate-precision-report', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to generate report');
+      }
+      
+      return response.json();
     },
     onSuccess: (data) => {
       toast({
         title: "Report Generated Successfully",
         description: "Your modular tax planning report is ready for download.",
       });
+      setCompletedReport(data);
       onComplete(data);
       setCurrentStep(4); // Move to results summary
     },
@@ -526,30 +529,40 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
                     </div>
 
                     <div>
-                      <h4 className="font-medium text-gray-900 mb-2">Selected Modules ({form.getValues("conceptModules").length}):</h4>
+                      <h4 className="font-medium text-gray-900 mb-2">Selected Modules ({completedReport?.sections?.length || 0}):</h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        {form.getValues("conceptModules").map((moduleId: string) => {
-                          const module = dropdownData?.modules?.find((m: any) => m.id === moduleId);
-                          return (
-                            <div key={moduleId} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                              <div className="flex items-center space-x-2">
-                                <FileText className="h-4 w-4 text-blue-600" />
-                                <span className="text-sm font-medium text-gray-900">{module?.title}</span>
-                              </div>
-                              <Button size="sm" variant="outline" className="text-xs">
-                                <Download className="h-3 w-3 mr-1" />
-                                Download
-                              </Button>
+                        {completedReport?.sections?.map((section: any) => (
+                          <div key={section.moduleId} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div className="flex items-center space-x-2">
+                              <FileText className="h-4 w-4 text-blue-600" />
+                              <span className="text-sm font-medium text-gray-900">{section.title}</span>
                             </div>
-                          );
-                        })}
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="text-xs"
+                              onClick={() => window.open(section.downloadUrl, '_blank')}
+                            >
+                              <Download className="h-3 w-3 mr-1" />
+                              Download
+                            </Button>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </div>
 
                   {/* Action Buttons */}
                   <div className="space-y-3">
-                    <Button size="lg" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                    <Button 
+                      size="lg" 
+                      className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                      onClick={() => {
+                        if (completedReport?.dynamicReportUrl) {
+                          window.open(completedReport.dynamicReportUrl, '_blank');
+                        }
+                      }}
+                    >
                       <Download className="h-5 w-5 mr-2" />
                       Download Dynamic Report
                     </Button>
