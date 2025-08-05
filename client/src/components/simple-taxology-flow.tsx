@@ -472,7 +472,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             }}
                           />
                           <div className="absolute bottom-3 right-3 text-sm text-gray-500 bg-white px-2 py-1 rounded-md shadow-sm">
-                            {characterCount}/10,000 chars ({Math.round(field.value?.split(/\s+/).filter((word: string) => word.length > 0).length || 0)} words)
+                            {characterCount}/10,000 characters
                           </div>
                         </div>
                         <FormDescription className="text-gray-600 mt-3">
@@ -527,7 +527,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                         <div>
                           <p className="text-sm font-medium text-gray-600 mb-2">Fact Pattern Length</p>
                           <p className="text-lg font-semibold text-gray-900">
-                            {form.getValues("factPattern").length} characters ({Math.round(form.getValues("factPattern").split(/\s+/).filter(word => word.length > 0).length)} words)
+                            {form.getValues("factPattern").length} characters
                           </p>
                         </div>
                       </div>
