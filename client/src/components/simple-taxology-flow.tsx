@@ -570,6 +570,130 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                         </Button>
                       </div>
                     </div>
+
+                    {/* Sample Downloads Section */}
+                    <div className="rounded-xl p-6 bg-yellow-50 border-2 border-yellow-200">
+                      <h3 className="text-xl font-bold text-gray-900 mb-4">📁 Sample Downloads & Dummy Content</h3>
+                      <div className="space-y-4">
+                        
+                        {/* Static PDF Files */}
+                        <div>
+                          <h4 className="font-semibold text-gray-800 mb-2">Static PDF Downloads:</h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <a
+                              href="/downloads/amt-mitigation.pdf"
+                              target="_blank"
+                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                            >
+                              <div className="flex items-center space-x-3">
+                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <span className="font-medium text-gray-900 text-sm">AMT Mitigation</span>
+                              </div>
+                            </a>
+                            
+                            <a
+                              href="/downloads/charitable-giving-guide.pdf"
+                              target="_blank"
+                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                            >
+                              <div className="flex items-center space-x-3">
+                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <span className="font-medium text-gray-900 text-sm">Charitable Giving Guide</span>
+                              </div>
+                            </a>
+
+                            <a
+                              href="/downloads/credits-vs-deductions.pdf"
+                              target="_blank"
+                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                            >
+                              <div className="flex items-center space-x-3">
+                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <span className="font-medium text-gray-900 text-sm">Credits vs Deductions</span>
+                              </div>
+                            </a>
+
+                            <a
+                              href="/downloads/entity-selection-guide.pdf"
+                              target="_blank"
+                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                            >
+                              <div className="flex items-center space-x-3">
+                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <span className="font-medium text-gray-900 text-sm">Entity Selection Guide</span>
+                              </div>
+                            </a>
+
+                            <a
+                              href="/downloads/estate-tax-strategies.pdf"
+                              target="_blank"
+                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                            >
+                              <div className="flex items-center space-x-3">
+                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <span className="font-medium text-gray-900 text-sm">Estate Tax Strategies</span>
+                              </div>
+                            </a>
+
+                            <a
+                              href="/downloads/section-199a-qbi-guide.pdf"
+                              target="_blank"
+                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                            >
+                              <div className="flex items-center space-x-3">
+                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <span className="font-medium text-gray-900 text-sm">Section 199A QBI Guide</span>
+                              </div>
+                            </a>
+                          </div>
+                        </div>
+
+                        {/* Dynamic Module Downloads */}
+                        <div>
+                          <h4 className="font-semibold text-gray-800 mb-2">Dynamic Module Downloads:</h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <a
+                              href="/api/download/module/section-199a"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
+                            >
+                              <div className="flex items-center space-x-3">
+                                <FileText className="h-5 w-5 text-blue-600" />
+                                <span className="font-medium text-gray-900">Sample Module Download</span>
+                              </div>
+                            </a>
+
+                            <a
+                              href="/api/download/precision-report/sample-123"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
+                            >
+                              <div className="flex items-center space-x-3">
+                                <FileText className="h-5 w-5 text-blue-600" />
+                                <span className="font-medium text-gray-900">Sample Precision Report</span>
+                              </div>
+                            </a>
+
+                            <Button
+                              onClick={() => {
+                                // Download each selected concept module
+                                form.getValues("conceptModules").forEach(module => {
+                                  window.open(`/api/download/module/${module.toLowerCase().replace(/\s+/g, '-')}`, '_blank');
+                                });
+                              }}
+                              variant="outline"
+                              className="bg-white border-2 border-blue-300 hover:border-blue-500 text-gray-900"
+                            >
+                              <Download className="h-5 w-5 mr-2" />
+                              Download All Selected Modules
+                            </Button>
+                          </div>
+                        </div>
+                        
+                        <p className="text-sm text-yellow-700 mt-3">
+                          <strong>Yellow:</strong> Static PDF files from server/static/downloads directory<br/>
+                          <strong>Blue:</strong> Dynamic module downloads generated from endpoints
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
