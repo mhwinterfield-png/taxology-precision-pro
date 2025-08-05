@@ -505,7 +505,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     {/* Engagement Overview */}
                     <div className="rounded-xl p-6 bg-blue-50">
                       <h3 className="text-xl font-bold text-gray-900 mb-4">Engagement Overview</h3>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
                           <p className="text-sm font-medium text-gray-600 mb-2">Engagement Scope</p>
                           <p className="text-lg font-semibold text-gray-900">
@@ -522,12 +522,6 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                           <p className="text-sm font-medium text-gray-600 mb-2">Concept Modules</p>
                           <p className="text-lg font-semibold text-gray-900">
                             {form.getValues("conceptModules").length} modules
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium text-gray-600 mb-2">Fact Pattern Length</p>
-                          <p className="text-lg font-semibold text-gray-900">
-                            {form.getValues("factPattern").length} characters
                           </p>
                         </div>
                       </div>
