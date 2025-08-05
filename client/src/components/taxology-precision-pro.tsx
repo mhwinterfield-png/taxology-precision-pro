@@ -334,6 +334,24 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                     </FormItem>
                   )}
                 />
+
+                {/* Navigation for Step 0 */}
+                <div className="flex justify-between items-center pt-8 mt-8 border-t border-gray-100">
+                  <div></div> {/* Empty spacer for Previous button */}
+                  <Button
+                    type="button"
+                    onClick={nextStep}
+                    disabled={!form.getValues("engagementScope")}
+                    className="text-white px-8 py-3 text-lg"
+                    style={{ 
+                      background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)',
+                      borderRadius: '6px'
+                    }}
+                  >
+                    Continue to Planning Objectives
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           )}
@@ -419,6 +437,33 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                     </FormItem>
                   )}
                 />
+
+                {/* Navigation for Step 1 */}
+                <div className="flex justify-between items-center pt-8 mt-8 border-t border-gray-100">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={prevStep}
+                    className="px-8 py-3 text-lg"
+                    style={{ borderRadius: '6px', borderColor: '#D1D5DB' }}
+                  >
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Back to Engagement Scope
+                  </Button>
+                  <Button
+                    type="button"
+                    onClick={nextStep}
+                    disabled={form.getValues("planningObjectives").length === 0}
+                    className="text-white px-8 py-3 text-lg"
+                    style={{ 
+                      background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)',
+                      borderRadius: '6px'
+                    }}
+                  >
+                    Continue to Concept Modules
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           )}
@@ -501,6 +546,33 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                     </FormItem>
                   )}
                 />
+
+                {/* Navigation for Step 2 */}
+                <div className="flex justify-between items-center pt-8 mt-8 border-t border-gray-100">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={prevStep}
+                    className="px-8 py-3 text-lg"
+                    style={{ borderRadius: '6px', borderColor: '#D1D5DB' }}
+                  >
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Back to Planning Objectives
+                  </Button>
+                  <Button
+                    type="button"
+                    onClick={nextStep}
+                    disabled={form.getValues("conceptModules").length === 0}
+                    className="text-white px-8 py-3 text-lg"
+                    style={{ 
+                      background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)',
+                      borderRadius: '6px'
+                    }}
+                  >
+                    Continue to Fact Pattern
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           )}
@@ -557,6 +629,33 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                     </FormItem>
                   )}
                 />
+
+                {/* Navigation for Step 3 */}
+                <div className="flex justify-between items-center pt-8 mt-8 border-t border-gray-100">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={prevStep}
+                    className="px-8 py-3 text-lg"
+                    style={{ borderRadius: '6px', borderColor: '#D1D5DB' }}
+                  >
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Back to Concept Modules
+                  </Button>
+                  <Button
+                    type="button"
+                    onClick={nextStep}
+                    disabled={form.getValues("factPattern").length < 50}
+                    className="text-white px-8 py-3 text-lg"
+                    style={{ 
+                      background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)',
+                      borderRadius: '6px'
+                    }}
+                  >
+                    Continue to Summary
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           )}
@@ -703,35 +802,7 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
             </Card>
           )}
 
-          {/* Professional Navigation Buttons */}
-          <div className="flex justify-between items-center pt-8">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={prevStep}
-              disabled={currentStep === 0}
-              className="px-8 py-3 text-lg"
-              style={{ borderRadius: '6px', borderColor: '#D1D5DB' }}
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Previous
-            </Button>
 
-            {currentStep < 4 && (
-              <Button
-                type="button"
-                onClick={nextStep}
-                className="text-white px-8 py-3 text-lg"
-                style={{ 
-                  background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)',
-                  borderRadius: '6px'
-                }}
-              >
-                Next
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Button>
-            )}
-          </div>
 
           </form>
         </Form>
