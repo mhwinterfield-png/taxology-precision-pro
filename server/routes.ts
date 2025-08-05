@@ -215,6 +215,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Generate Precision Pro report
+  // Module download endpoint
+  app.get('/api/download/precision-module/:moduleId', (req, res) => {
+    const { moduleId } = req.params;
+    const { reportId } = req.query;
+    
+    // Find the module to get the filename
+    const modules = storage.getModules();
+    const module = modules.find(m => m.id === moduleId);
+    
+    if (!module) {
+      return res.status(404).json({ error: 'Module not found' });
+    }
+    
+    // Redirect to static file
+    res.redirect(`/downloads/${module.filename}`);
+  });
+
+  // Dynamic report download endpoint (placeholder)
+  app.get('/api/download/precision-report/:reportId', (req, res) => {
+    const { reportId } = req.params;
+    // For now, redirect to a sample PDF - in production this would generate a dynamic report
+    res.redirect('/downloads/section-199a-qbi-guide.pdf');
+  });
+
   app.post("/api/generate-precision-report", async (req, res) => {
     try {
       const { engagementScope, planningObjectives, conceptModules, factPattern } = req.body;

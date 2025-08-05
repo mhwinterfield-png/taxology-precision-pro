@@ -1,0 +1,125 @@
+Here’s the **full Replit Instruction Script** to get **Taxology Precision Pro to MVP**, including JSON schema wiring, UI enhancements, and a placeholder JSON response for backend development.
+
+---
+
+# 🧾 REPLIT AGENT INSTRUCTION SCRIPT — Taxology Precision Pro (MVP Finalization)
+
+**Live App URL:**
+[https://taxology-blueprint-mhwinterfield.replit.app](https://taxology-blueprint-mhwinterfield.replit.app)
+
+---
+
+## 🎯 Objective
+
+Complete the MVP build for Taxology Precision Pro with:
+
+1. Dynamic dropdowns wired from JSON.
+2. Concept Module selection screen.
+3. Results Summary screen with placeholder response structure.
+4. Full UI styling upgrade to meet SaaS-grade visuals.
+
+---
+
+## 🔧 Tasks for MVP Completion
+
+### **1. JSON-Driven Dropdown Wiring (Fixing AMT Crash)**
+
+* Replace existing hard-coded dropdowns.
+* Wire **Engagement Scope Dropdown** from `engagementScopes.name` in provided JSON schema.
+* Upon Scope selection, dynamically populate **Planning Objectives Dropdown** from the corresponding `objectives` array.
+* After Planning Objectives, proceed to Concept Module Selection screen.
+
+**JSON Schema Provided:**
+
+```json
+{...}  // (Insert the JSON schema provided earlier here)
+```
+
+---
+
+### **2. Concept Module Selection Screen (New Step)**
+
+* After Objectives selection, display a list of **Concept Modules (checkboxes)** from the selected Scope’s `modules` array.
+* Users can select multiple modules.
+* Selected Modules should be passed into the Results Summary for download placeholders.
+
+---
+
+### **3. Results Summary Screen — Placeholder Response Structure**
+
+* Rebuild the Results Summary Screen to display:
+
+  * **Engagement Scope (label + value)**
+  * **Selected Planning Objectives (list items)**
+  * **Selected Concept Modules (download buttons for each module selected)**
+  * A prominent **“Download Dynamic Report”** button (non-functional placeholder).
+  * A disabled **“Run Advanced AI Analysis (Coming Soon)”** button styled as secondary.
+* **Placeholder JSON Response (for Result Rendering):**
+
+```json
+{
+  "selectedScope": "Individual Tax Planning",
+  "planningObjectives": [
+    "Credits vs Deductions Optimization",
+    "AMT Mitigation"
+  ],
+  "conceptModules": [
+    {
+      "name": "Credits vs Deductions Explainer",
+      "downloadUrl": "/downloads/credits-vs-deductions.pdf"
+    },
+    {
+      "name": "AMT Mitigation Flowchart",
+      "downloadUrl": "/downloads/amt-mitigation.pdf"
+    }
+  ]
+}
+```
+
+* Wire the frontend Results Summary page to simulate rendering from this JSON response.
+* Clicking “Download Dynamic Report” does not need to function—placeholder only.
+* Concept Module download buttons should link to static PDF files (dummy files to be provided).
+
+---
+
+### **4. UI/Visual Design Overhaul (SaaS-Level Aesthetic)**
+
+| Component                   | Styling Instructions                                                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Header Bar**              | Background color: #1E40AF, with drop shadow for separation.                                                                                |
+| **Progress Stepper**        | 5-step horizontal progress bar. Completed steps show green check circles (#10B981), current step filled royal blue, future steps outlined. |
+| **Page Background**         | Overall background color #F9FAFB.                                                                                                          |
+| **Form Containers (Cards)** | White cards (#FFFFFF), rounded corners (8px), soft shadow (RGBA(0,0,0,0.05)), 24px padding.                                                |
+| **Inputs/Dropdowns**        | Rounded (6px radius), default border #D1D5DB, hover/focus border #1E40AF.                                                                  |
+| **Primary Buttons**         | Pill-shaped, gradient fill #1E40AF → #2563EB, white text, hover elevation effect.                                                          |
+| **Secondary Buttons**       | Outlined style: border #1E40AF, text #1E40AF, hover fill #F9FAFB.                                                                          |
+| **Results Cards**           | Each Scope/Objectives/Module shown in a card tile with shadow. Module downloads as buttons.                                                |
+
+---
+
+### **5. Deliverables Required**
+
+* JSON dropdown logic fully functional.
+* Concept Module checkbox screen integrated.
+* Results Summary screen rendering from placeholder JSON structure.
+* UI polished per provided styling specs.
+* Deployment remains active on **[https://taxology-blueprint-mhwinterfield.replit.app](https://taxology-blueprint-mhwinterfield.replit.app)**.
+* Placeholder PDF files will be uploaded after structure is confirmed.
+
+---
+
+## ❌ No Backend AI Processing is Needed in MVP.
+
+* The fact pattern input remains as is (10,000 characters).
+* The "Dynamic Report" button does not need to function.
+* AI Analysis button is a placeholder.
+
+---
+
+## Workspace:
+
+**Project Name:** Taxology Precision Pro — MVP UI & Logic Finalization (Live URL Edits Required)
+
+---
+
+Would you like me to also draft the **“Post-MVP Backend Build Plan”** that outlines the next steps for Claude AI integration, dynamic chart generation, and PDF assembly?

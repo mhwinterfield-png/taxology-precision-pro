@@ -36,6 +36,9 @@ app.use((req, res, next) => {
   next();
 });
 
+  // Serve static files from downloads directory
+  app.use('/downloads', express.static('server/static/downloads'));
+
 (async () => {
   const server = await registerRoutes(app);
 
