@@ -123,6 +123,36 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
   const progress = ((currentStep + 1) / steps.length) * 100;
 
   const nextStep = () => {
+    // Validate current step before proceeding
+    const currentFormData = form.getValues();
+    
+    if (currentStep === 0 && !currentFormData.engagementScope) {
+      toast({
+        title: "Please Select Engagement Scope",
+        description: "Choose an engagement scope to continue.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (currentStep === 1 && !currentFormData.planningObjectives.length) {
+      toast({
+        title: "Please Select Planning Objectives",
+        description: "Choose at least one planning objective to continue.", 
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (currentStep === 2 && !currentFormData.conceptModules.length) {
+      toast({
+        title: "Please Select Concept Modules",
+        description: "Choose at least one concept module to continue.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
     if (currentStep < steps.length - 1) {
       setCurrentStep(prev => prev + 1);
     }
@@ -135,6 +165,45 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
   };
 
   const handleSubmit = (data: TaxologyFlowData) => {
+    console.log("Form submission data:", data);
+    
+    // Validation check
+    if (!data.engagementScope) {
+      toast({
+        title: "Missing Engagement Scope",
+        description: "Please select an engagement scope.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!data.planningObjectives.length) {
+      toast({
+        title: "Missing Planning Objectives", 
+        description: "Please select at least one planning objective.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!data.conceptModules.length) {
+      toast({
+        title: "Missing Concept Modules",
+        description: "Please select at least one concept module.",
+        variant: "destructive", 
+      });
+      return;
+    }
+
+    if (!data.factPattern || data.factPattern.length < 50) {
+      toast({
+        title: "Insufficient Fact Pattern",
+        description: "Please enter at least 50 characters in the fact pattern.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     generateReportMutation.mutate(data);
   };
 
