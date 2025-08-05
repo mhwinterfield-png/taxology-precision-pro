@@ -73,14 +73,12 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
 
   // Update selected scope when form changes
   useEffect(() => {
-    // Clear objectives when scope changes
-    if (watchedScope !== selectedScope) {
+    if (watchedScope && watchedScope !== selectedScope) {
+      // Clear objectives when scope changes
       form.setValue("planningObjectives", []);
-      setSelectedScope(watchedScope);
-    } else if (watchedScope && !selectedScope) {
-      setSelectedScope(watchedScope);
     }
-  }, [watchedScope, selectedScope, form]);
+    setSelectedScope(watchedScope);
+  }, [watchedScope]);
 
   // Generate final report
   const generateReportMutation = useMutation({

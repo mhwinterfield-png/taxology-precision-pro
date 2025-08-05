@@ -221,8 +221,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     const { reportId } = req.query;
     
     // Find the module to get the filename
-    const modules = storage.getModules();
-    const module = modules.find(m => m.id === moduleId);
+    const modules = storage.getTaxModules();
+    const module = modules.find((m: any) => m.id === moduleId);
     
     if (!module) {
       return res.status(404).json({ error: 'Module not found' });
