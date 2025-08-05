@@ -126,19 +126,41 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      return response.json();
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+      }
+      
+      // Check if response is PDF
+      const contentType = response.headers.get('content-type');
+      if (contentType && contentType.includes('application/pdf')) {
+        // Handle PDF download
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = response.headers.get('content-disposition')?.split('filename=')[1]?.replace(/"/g, '') || 'report.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+        return { success: true };
+      } else {
+        return response.json();
+      }
     },
     onSuccess: (data) => {
       toast({
-        title: "Report Generated Successfully",
-        description: "Your tax planning report has been generated and is ready for download.",
+        title: "Report Downloaded Successfully",
+        description: "Your tax planning report has been downloaded.",
       });
       onComplete(data);
     },
-    onError: () => {
+    onError: (error) => {
       toast({
         title: "Generation Failed", 
-        description: "Failed to generate report. Please try again.",
+        description: error instanceof Error ? error.message : "Failed to generate report. Please try again.",
         variant: "destructive",
       });
     },

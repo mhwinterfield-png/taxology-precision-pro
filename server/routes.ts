@@ -349,7 +349,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { engagementScope, planningObjectives, conceptModules, factPattern } = req.body;
       
-      console.log("Generating report with data:", { engagementScope, planningObjectives, conceptModules, factPattern: factPattern?.substring(0, 100) + "..." });
+      console.log("Generating report with data:", { 
+        engagementScope, 
+        planningObjectives: planningObjectives?.length || 0, 
+        conceptModules: conceptModules?.length || 0, 
+        factPatternLength: factPattern?.length || 0 
+      });
       
       const reportId = `TPP-${Date.now()}`;
       
@@ -369,16 +374,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // For now, return the HTML content directly or redirect to a sample PDF
       // This ensures the download works while we fix PDF generation
       
+      console.log("Report generation successful, serving PDF...");
+      
       // Check if we have a sample report to use
       const sampleReportPath = path.join(process.cwd(), "server", "static", "downloads", "section-199a-qbi-guide.pdf");
+      console.log("Looking for sample PDF at:", sampleReportPath);
+      console.log("File exists:", fs.existsSync(sampleReportPath));
       
       if (fs.existsSync(sampleReportPath)) {
         // Read and serve the sample PDF as a temporary solution
         const pdfBuffer = fs.readFileSync(sampleReportPath);
+        console.log("PDF buffer size:", pdfBuffer.length);
+        
         res.setHeader('Content-Type', 'application/pdf');
         res.setHeader('Content-Disposition', `attachment; filename="Taxology-Precision-Pro-Report-${reportId}.pdf"`);
-        res.send(pdfBuffer);
+        res.setHeader('Content-Length', pdfBuffer.length.toString());
+        
+        res.end(pdfBuffer);
+        console.log("PDF sent successfully");
       } else {
+        console.log("PDF file not found, sending HTML backup");
         // Generate HTML file as backup
         res.setHeader('Content-Type', 'text/html');
         res.setHeader('Content-Disposition', `attachment; filename="Taxology-Precision-Pro-Report-${reportId}.html"`);
