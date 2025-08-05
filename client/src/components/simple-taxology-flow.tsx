@@ -441,7 +441,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     </p>
                     <div className="mt-4 p-3 bg-blue-50 rounded-lg">
                       <p className="text-blue-800 font-medium">
-                        📋 {conceptModules.length} concept modules available for selection
+                        📋 {conceptModules.length} concept modules available for selection (Scope: {watchedEngagementScope})
                       </p>
                       <p className="text-blue-600 text-sm mt-1">
                         Select at least 1 module to continue • Scroll through options if needed
