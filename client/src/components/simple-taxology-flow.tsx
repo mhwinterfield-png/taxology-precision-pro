@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { z } from "zod";
@@ -96,9 +96,14 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
     "Debt Cancellation Review"
   ];
 
+  // Watch for engagement scope changes to update modules reactively
+  const watchedEngagementScope = useWatch({
+    control: form.control,
+    name: "engagementScope"
+  });
+
   // Dynamic concept modules based on selected engagement scope
-  const getConceptModules = () => {
-    const selectedScope = form.getValues("engagementScope");
+  const getConceptModules = (selectedScope: string) => {
     if (!selectedScope) return [];
     
     const moduleMap: Record<string, string[]> = {
@@ -152,7 +157,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
     return moduleMap[selectedScope] || [];
   };
 
-  const conceptModules = getConceptModules();
+  const conceptModules = getConceptModules(watchedEngagementScope || "");
 
   const steps = [
     "Engagement Scope",
