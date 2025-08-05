@@ -252,15 +252,15 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                           {engagementScopes.map((scope) => (
                             <div
                               key={scope.id}
-                              className={`cursor-pointer transition-all duration-300 hover:scale-105 ${
-                                field.value === scope.id ? "transform scale-105" : ""
+                              className={`cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:shadow-lg ${
+                                field.value === scope.id ? "transform scale-[1.02]" : ""
                               }`}
                               onClick={() => field.onChange(scope.id)}
                             >
                               <Card className={`h-full border-2 transition-all duration-300 ${
                                 field.value === scope.id
-                                  ? "shadow-lg border-blue-600"
-                                  : "hover:shadow-md hover:border-blue-300 border-gray-200"
+                                  ? "shadow-xl border-blue-600 bg-blue-50"
+                                  : "hover:shadow-lg hover:border-blue-400 hover:bg-blue-25 border-gray-200"
                               }`}>
                                 <CardContent style={{ padding: '24px' }}>
                                   <div className="flex items-start space-x-4">
@@ -514,15 +514,31 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                         </div>
                         <div>
                           <p className="text-sm font-medium text-gray-600 mb-2">Planning Objectives</p>
-                          <p className="text-lg font-semibold text-gray-900">
-                            {form.getValues("planningObjectives").length} selected
-                          </p>
+                          <div className="space-y-1">
+                            {form.getValues("planningObjectives").map((objId: string) => {
+                              const objective = planningObjectives.find(obj => obj.id === objId);
+                              return objective ? (
+                                <div key={objId} className="flex items-center text-sm text-gray-900">
+                                  <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></div>
+                                  {objective.name}
+                                </div>
+                              ) : null;
+                            })}
+                          </div>
                         </div>
                         <div>
                           <p className="text-sm font-medium text-gray-600 mb-2">Concept Modules</p>
-                          <p className="text-lg font-semibold text-gray-900">
-                            {form.getValues("conceptModules").length} modules
-                          </p>
+                          <div className="space-y-1">
+                            {form.getValues("conceptModules").map((moduleId: string) => {
+                              const module = conceptModules.find(mod => mod.id === moduleId);
+                              return module ? (
+                                <div key={moduleId} className="flex items-center text-sm text-gray-900">
+                                  <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-2"></div>
+                                  {module.name}
+                                </div>
+                              ) : null;
+                            })}
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -534,7 +550,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                         <Button
                           onClick={() => handleSubmit(form.getValues())}
                           disabled={generateReportMutation.isPending}
-                          className="bg-blue-600 hover:bg-blue-700 text-white text-lg px-8 py-4"
+                          className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-lg px-8 py-4 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
                         >
                           {generateReportMutation.isPending ? (
                             <>
@@ -572,10 +588,10 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             <a
                               href="/downloads/amt-mitigation.pdf"
                               target="_blank"
-                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 hover:shadow-md transition-all duration-300 transform hover:scale-102"
                             >
                               <div className="flex items-center space-x-3">
-                                <FileText className="h-5 w-5 text-blue-600" />
+                                <Download className="h-5 w-5 text-blue-600" />
                                 <span className="font-medium text-gray-900 text-sm">AMT Mitigation</span>
                               </div>
                             </a>
@@ -583,10 +599,10 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             <a
                               href="/downloads/charitable-giving-guide.pdf"
                               target="_blank"
-                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 hover:shadow-md transition-all duration-300 transform hover:scale-102"
                             >
                               <div className="flex items-center space-x-3">
-                                <FileText className="h-5 w-5 text-blue-600" />
+                                <Download className="h-5 w-5 text-blue-600" />
                                 <span className="font-medium text-gray-900 text-sm">Charitable Giving Guide</span>
                               </div>
                             </a>
@@ -594,10 +610,10 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             <a
                               href="/downloads/credits-vs-deductions.pdf"
                               target="_blank"
-                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 hover:shadow-md transition-all duration-300 transform hover:scale-102"
                             >
                               <div className="flex items-center space-x-3">
-                                <FileText className="h-5 w-5 text-blue-600" />
+                                <Download className="h-5 w-5 text-blue-600" />
                                 <span className="font-medium text-gray-900 text-sm">Credits vs Deductions</span>
                               </div>
                             </a>
@@ -715,7 +731,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     }
                   }}
                   disabled={!canProceed(currentStep)}
-                  className="px-6 py-3"
+                  className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-3 transition-all duration-300 shadow-md hover:shadow-lg"
                 >
                   Next Step
                   <ArrowRight className="h-4 w-4 ml-2" />
