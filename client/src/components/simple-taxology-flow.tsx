@@ -585,29 +585,23 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                         <div>
                           <p className="text-sm font-medium text-gray-600 mb-2">Planning Objectives</p>
                           <div className="space-y-1">
-                            {(form.getValues("planningObjectives") as string[]).map((objId: string) => {
-                              const objective = planningObjectives.find(obj => obj.id === objId);
-                              return objective ? (
-                                <div key={objId} className="flex items-center text-sm text-gray-900">
-                                  <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></div>
-                                  {objective.name}
-                                </div>
-                              ) : null;
-                            })}
+                            {(form.getValues("planningObjectives") as string[]).map((objective: string) => (
+                              <div key={objective} className="flex items-center text-sm text-gray-900">
+                                <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></div>
+                                {objective}
+                              </div>
+                            ))}
                           </div>
                         </div>
                         <div>
                           <p className="text-sm font-medium text-gray-600 mb-2">Concept Modules</p>
                           <div className="space-y-1">
-                            {(form.getValues("conceptModules") as string[]).map((moduleId: string) => {
-                              const module = conceptModules.find(mod => mod.id === moduleId);
-                              return module ? (
-                                <div key={moduleId} className="flex items-center text-sm text-gray-900">
-                                  <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-2"></div>
-                                  {module.name}
-                                </div>
-                              ) : null;
-                            })}
+                            {(form.getValues("conceptModules") as string[]).map((module: string) => (
+                              <div key={module} className="flex items-center text-sm text-gray-900">
+                                <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-2"></div>
+                                {module}
+                              </div>
+                            ))}
                           </div>
                         </div>
                       </div>
