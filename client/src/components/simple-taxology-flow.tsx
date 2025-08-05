@@ -577,35 +577,65 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                 <div className="text-sm text-red-600 mt-2 bg-white p-2 rounded">
                   DEBUG: Scope="{form.getValues("engagementScope")}" | Objectives={form.getValues("planningObjectives").length} | Modules={form.getValues("conceptModules").length}
                 </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    console.log('TEST BUTTON - Form values:', form.getValues());
+                    alert(`Current selections: Scope=${form.getValues("engagementScope")}, Objectives=${form.getValues("planningObjectives").length}`);
+                  }}
+                  className="mt-2 bg-yellow-500 text-black px-4 py-2 rounded font-bold"
+                >
+                  TEST FORM VALUES
+                </button>
               </div>
               
               <div className="flex justify-between items-center">
-                <Button
+                <button
                   type="button"
-                  onClick={prevStep}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('PREVIOUS button clicked');
+                    prevStep();
+                  }}
                   disabled={currentStep === 0}
-                  className="bg-gray-600 hover:bg-gray-700 text-white px-8 py-4 text-xl font-bold"
+                  className={`px-8 py-4 text-xl font-bold rounded-lg ${
+                    currentStep === 0 
+                      ? 'bg-gray-400 text-gray-700 cursor-not-allowed' 
+                      : 'bg-gray-600 hover:bg-gray-700 text-white cursor-pointer'
+                  }`}
+                  style={{ border: 'none', outline: 'none' }}
                 >
                   ← PREVIOUS
-                </Button>
+                </button>
 
                 {currentStep < steps.length - 1 ? (
-                  <Button
+                  <button
                     type="button"
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
                       console.log('NEXT button clicked, can proceed:', canProceed(currentStep));
+                      console.log('Current form values:', form.getValues());
                       if (canProceed(currentStep)) {
                         nextStep();
+                      } else {
+                        alert('Please complete this step first!');
                       }
                     }}
                     disabled={!canProceed(currentStep)}
-                    className="bg-green-600 hover:bg-green-700 text-white px-12 py-4 text-2xl font-bold"
+                    className={`px-12 py-4 text-2xl font-bold rounded-lg transition-all ${
+                      canProceed(currentStep) 
+                        ? 'bg-green-600 hover:bg-green-700 text-white cursor-pointer' 
+                        : 'bg-gray-400 text-gray-700 cursor-not-allowed'
+                    }`}
                     style={{
-                      backgroundColor: canProceed(currentStep) ? '#059669' : '#9CA3AF'
+                      border: 'none',
+                      outline: 'none'
                     }}
                   >
-                    NEXT STEP →
-                  </Button>
+                    NEXT STEP → {canProceed(currentStep) ? '(ENABLED)' : '(DISABLED)'}
+                  </button>
                 ) : (
                   <div className="text-xl font-bold text-red-800">
                     Final Step - Use Download Above
