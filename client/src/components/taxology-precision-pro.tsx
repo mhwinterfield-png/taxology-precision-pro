@@ -335,21 +335,21 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                   )}
                 />
 
-                {/* Navigation for Step 0 */}
-                <div className="flex justify-between items-center pt-8 mt-8 border-t border-gray-100">
-                  <div></div> {/* Empty spacer for Previous button */}
+                {/* Navigation for Step 0 - PROMINENT */}
+                <div className="flex justify-between items-center pt-8 mt-8 border-t-2 border-blue-100 bg-gray-50 p-6 rounded-lg">
+                  <div className="text-gray-500 font-medium">Step 1 of 5</div>
                   <Button
                     type="button"
                     onClick={nextStep}
                     disabled={!form.getValues("engagementScope")}
-                    className="text-white px-8 py-3 text-lg"
+                    className="text-white px-10 py-4 text-xl font-bold shadow-xl"
                     style={{ 
                       background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)',
-                      borderRadius: '6px'
+                      borderRadius: '12px'
                     }}
                   >
                     Continue to Planning Objectives
-                    <ArrowRight className="h-4 w-4 ml-2" />
+                    <ArrowRight className="h-6 w-6 ml-3" />
                   </Button>
                 </div>
               </CardContent>
@@ -438,30 +438,30 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                   )}
                 />
 
-                {/* Navigation for Step 1 */}
-                <div className="flex justify-between items-center pt-8 mt-8 border-t border-gray-100">
+                {/* Navigation for Step 1 - ALWAYS VISIBLE */}
+                <div className="flex justify-between items-center pt-8 mt-8 border-t-2 border-blue-100 bg-gray-50 p-6 rounded-lg">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={prevStep}
-                    className="px-8 py-3 text-lg"
-                    style={{ borderRadius: '6px', borderColor: '#D1D5DB' }}
+                    className="px-8 py-3 text-lg font-semibold border-2"
+                    style={{ borderRadius: '8px', borderColor: '#6B7280' }}
                   >
-                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    <ArrowLeft className="h-5 w-5 mr-2" />
                     Back to Engagement Scope
                   </Button>
                   <Button
                     type="button"
                     onClick={nextStep}
-                    disabled={form.getValues("planningObjectives").length === 0}
-                    className="text-white px-8 py-3 text-lg"
+                    disabled={!form.getValues("planningObjectives") || form.getValues("planningObjectives").length === 0}
+                    className="text-white px-8 py-3 text-lg font-semibold shadow-lg"
                     style={{ 
                       background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)',
-                      borderRadius: '6px'
+                      borderRadius: '8px'
                     }}
                   >
-                    Continue to Concept Modules
-                    <ArrowRight className="h-4 w-4 ml-2" />
+                    Continue to Concept Modules ({form.getValues("planningObjectives")?.length || 0} selected)
+                    <ArrowRight className="h-5 w-5 ml-2" />
                   </Button>
                 </div>
               </CardContent>
@@ -547,30 +547,30 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                   )}
                 />
 
-                {/* Navigation for Step 2 */}
-                <div className="flex justify-between items-center pt-8 mt-8 border-t border-gray-100">
+                {/* Navigation for Step 2 - PROMINENT */}
+                <div className="flex justify-between items-center pt-8 mt-8 border-t-2 border-blue-100 bg-gray-50 p-6 rounded-lg">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={prevStep}
-                    className="px-8 py-3 text-lg"
-                    style={{ borderRadius: '6px', borderColor: '#D1D5DB' }}
+                    className="px-8 py-3 text-lg font-semibold border-2"
+                    style={{ borderRadius: '8px', borderColor: '#6B7280' }}
                   >
-                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    <ArrowLeft className="h-5 w-5 mr-2" />
                     Back to Planning Objectives
                   </Button>
                   <Button
                     type="button"
                     onClick={nextStep}
-                    disabled={form.getValues("conceptModules").length === 0}
-                    className="text-white px-8 py-3 text-lg"
+                    disabled={!form.getValues("conceptModules") || form.getValues("conceptModules").length === 0}
+                    className="text-white px-8 py-3 text-lg font-semibold shadow-lg"
                     style={{ 
                       background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)',
-                      borderRadius: '6px'
+                      borderRadius: '8px'
                     }}
                   >
-                    Continue to Fact Pattern
-                    <ArrowRight className="h-4 w-4 ml-2" />
+                    Continue to Fact Pattern ({form.getValues("conceptModules")?.length || 0} modules)
+                    <ArrowRight className="h-5 w-5 ml-2" />
                   </Button>
                 </div>
               </CardContent>
@@ -630,30 +630,30 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                   )}
                 />
 
-                {/* Navigation for Step 3 */}
-                <div className="flex justify-between items-center pt-8 mt-8 border-t border-gray-100">
+                {/* Navigation for Step 3 - PROMINENT */}
+                <div className="flex justify-between items-center pt-8 mt-8 border-t-2 border-blue-100 bg-gray-50 p-6 rounded-lg">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={prevStep}
-                    className="px-8 py-3 text-lg"
-                    style={{ borderRadius: '6px', borderColor: '#D1D5DB' }}
+                    className="px-8 py-3 text-lg font-semibold border-2"
+                    style={{ borderRadius: '8px', borderColor: '#6B7280' }}
                   >
-                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    <ArrowLeft className="h-5 w-5 mr-2" />
                     Back to Concept Modules
                   </Button>
                   <Button
                     type="button"
                     onClick={nextStep}
                     disabled={form.getValues("factPattern").length < 50}
-                    className="text-white px-8 py-3 text-lg"
+                    className="text-white px-8 py-3 text-lg font-semibold shadow-lg"
                     style={{ 
                       background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)',
-                      borderRadius: '6px'
+                      borderRadius: '8px'
                     }}
                   >
-                    Continue to Summary
-                    <ArrowRight className="h-4 w-4 ml-2" />
+                    Continue to Summary ({form.getValues("factPattern").length} chars)
+                    <ArrowRight className="h-5 w-5 ml-2" />
                   </Button>
                 </div>
               </CardContent>
