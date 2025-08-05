@@ -10,6 +10,12 @@ class SimplePDFGenerator {
     return Buffer.from(content, 'utf-8');
   }
 
+  async generatePDFFromHTML(htmlContent: string, filename: string): Promise<Buffer> {
+    // For now, return the HTML content as a buffer
+    // In production, this would use Puppeteer to convert HTML to PDF
+    return Buffer.from(htmlContent, 'utf-8');
+  }
+
   private generateSimpleHTML(document: TaxDocument): string {
     return `
 <!DOCTYPE html>
