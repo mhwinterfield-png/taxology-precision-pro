@@ -560,40 +560,55 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
               </Card>
             )}
 
-            {/* Navigation Buttons - ALWAYS VISIBLE */}
-            <div className="bg-gray-50 border-2 border-blue-100 rounded-lg p-6">
+            {/* EMERGENCY NAVIGATION - BRIGHT AND OBVIOUS */}
+            <div 
+              className="border-4 border-red-500 bg-red-100 p-8 rounded-lg mt-8"
+              style={{ 
+                backgroundColor: '#FEE2E2',
+                borderColor: '#DC2626',
+                marginTop: '32px',
+                minHeight: '120px'
+              }}
+            >
+              <div className="text-center mb-4">
+                <h3 className="text-2xl font-bold text-red-800">🚨 NAVIGATION SECTION</h3>
+                <p className="text-red-700">Current Step: {currentStep + 1} of {steps.length}</p>
+                <p className="text-red-600">Can Proceed: {canProceed(currentStep) ? "YES" : "NO"}</p>
+                <div className="text-sm text-red-600 mt-2 bg-white p-2 rounded">
+                  DEBUG: Scope="{form.getValues("engagementScope")}" | Objectives={form.getValues("planningObjectives").length} | Modules={form.getValues("conceptModules").length}
+                </div>
+              </div>
+              
               <div className="flex justify-between items-center">
                 <Button
                   type="button"
-                  variant="outline"
                   onClick={prevStep}
                   disabled={currentStep === 0}
-                  className="px-8 py-3 text-lg font-semibold"
+                  className="bg-gray-600 hover:bg-gray-700 text-white px-8 py-4 text-xl font-bold"
                 >
-                  <ArrowLeft className="h-5 w-5 mr-2" />
-                  Previous
+                  ← PREVIOUS
                 </Button>
-
-                <div className="text-center">
-                  <p className="text-sm text-gray-600 mb-1">Step {currentStep + 1} of {steps.length}</p>
-                  <p className="text-xs text-gray-500">
-                    {canProceed(currentStep) ? "Ready to continue" : "Complete this step to continue"}
-                  </p>
-                </div>
 
                 {currentStep < steps.length - 1 ? (
                   <Button
                     type="button"
-                    onClick={nextStep}
+                    onClick={() => {
+                      console.log('NEXT button clicked, can proceed:', canProceed(currentStep));
+                      if (canProceed(currentStep)) {
+                        nextStep();
+                      }
+                    }}
                     disabled={!canProceed(currentStep)}
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-semibold"
+                    className="bg-green-600 hover:bg-green-700 text-white px-12 py-4 text-2xl font-bold"
+                    style={{
+                      backgroundColor: canProceed(currentStep) ? '#059669' : '#9CA3AF'
+                    }}
                   >
-                    Next
-                    <ArrowRight className="h-5 w-5 ml-2" />
+                    NEXT STEP →
                   </Button>
                 ) : (
-                  <div className="text-sm text-gray-500">
-                    Use "Download Report" above
+                  <div className="text-xl font-bold text-red-800">
+                    Final Step - Use Download Above
                   </div>
                 )}
               </div>
