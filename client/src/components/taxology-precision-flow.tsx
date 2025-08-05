@@ -47,8 +47,6 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
   const { toast } = useToast();
   const [currentStep, setCurrentStep] = useState(0);
   const [characterCount, setCharacterCount] = useState(0);
-  const [selectedScope, setSelectedScope] = useState<string>("");
-  const [prevWatchedScope, setPrevWatchedScope] = useState<string>("");
   const [completedReport, setCompletedReport] = useState<any>(null);
 
   // Fetch dropdown data
@@ -71,16 +69,9 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
   });
 
   const watchedScope = form.watch("engagementScope");
+  const watchedObjectives = form.watch("planningObjectives");
 
-  // Handle scope changes without useEffect
-  if (watchedScope !== prevWatchedScope) {
-    if (watchedScope !== selectedScope && prevWatchedScope) {
-      // Clear objectives when scope changes
-      form.setValue("planningObjectives", []);
-    }
-    setSelectedScope(watchedScope);
-    setPrevWatchedScope(watchedScope);
-  }
+
 
   // Generate final report
   const generateReportMutation = useMutation({
@@ -230,9 +221,9 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
     }
   };
 
-  const availableObjectives = dropdownData?.objectives?.[selectedScope] || [];
+  const availableObjectives = dropdownData?.objectives?.[watchedScope] || [];
   const availableModules = dropdownData?.modules?.filter((module: any) => 
-    module.applicableScopes.includes(selectedScope)
+    module.applicableScopes.includes(watchedScope)
   ) || [];
 
   if (dataLoading) {
@@ -377,7 +368,7 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
                     Select Planning Objectives
                   </CardTitle>
                   <p className="text-gray-600 text-lg">
-                    Choose specific objectives within your {dropdownData?.scopes?.find((s: any) => s.value === selectedScope)?.label} engagement
+                    Choose specific objectives within your {dropdownData?.scopes?.find((s: any) => s.value === watchedScope)?.label} engagement
                   </p>
                 </div>
               </CardHeader>
@@ -449,7 +440,7 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
                     Select Concept Modules
                   </CardTitle>
                   <p className="text-gray-600 text-lg">
-                    Choose specialized PDF guides relevant to your {dropdownData?.scopes?.find((s: any) => s.value === selectedScope)?.label} engagement
+                    Choose specialized PDF guides relevant to your {dropdownData?.scopes?.find((s: any) => s.value === watchedScope)?.label} engagement
                   </p>
                   <div className="mt-4">
                     <Badge variant="outline" className="text-blue-600 border-blue-200 bg-blue-50 px-4 py-2">
