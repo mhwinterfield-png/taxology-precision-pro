@@ -515,7 +515,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                         <div>
                           <p className="text-sm font-medium text-gray-600 mb-2">Planning Objectives</p>
                           <div className="space-y-1">
-                            {form.getValues("planningObjectives").map((objId: string) => {
+                            {(form.getValues("planningObjectives") as string[]).map((objId: string) => {
                               const objective = planningObjectives.find(obj => obj.id === objId);
                               return objective ? (
                                 <div key={objId} className="flex items-center text-sm text-gray-900">
@@ -529,7 +529,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                         <div>
                           <p className="text-sm font-medium text-gray-600 mb-2">Concept Modules</p>
                           <div className="space-y-1">
-                            {form.getValues("conceptModules").map((moduleId: string) => {
+                            {(form.getValues("conceptModules") as string[]).map((moduleId: string) => {
                               const module = conceptModules.find(mod => mod.id === moduleId);
                               return module ? (
                                 <div key={moduleId} className="flex items-center text-sm text-gray-900">
