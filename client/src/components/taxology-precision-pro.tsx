@@ -335,20 +335,35 @@ export function TaxologyPrecisionPro({ onComplete }: TaxologyPrecisionProProps) 
                   )}
                 />
 
-                {/* Navigation for Step 0 - PROMINENT */}
-                <div className="flex justify-between items-center pt-8 mt-8 border-t-2 border-blue-100 bg-gray-50 p-6 rounded-lg">
-                  <div className="text-gray-500 font-medium">Step 1 of 5</div>
+                {/* Navigation for Step 0 - ALWAYS VISIBLE - DEBUGGING */}
+                <div 
+                  className="flex justify-between items-center pt-8 mt-8 border-t-2 border-blue-100 bg-yellow-100 p-6 rounded-lg"
+                  style={{ 
+                    backgroundColor: '#FEF3C7',
+                    border: '3px solid #F59E0B',
+                    marginTop: '32px',
+                    paddingTop: '32px',
+                    minHeight: '100px'
+                  }}
+                >
+                  <div className="text-gray-700 font-bold text-lg">
+                    DEBUG: Step 1 of 5 - CurrentStep: {currentStep}
+                  </div>
                   <Button
                     type="button"
-                    onClick={nextStep}
+                    onClick={() => {
+                      console.log('Next button clicked, current step:', currentStep);
+                      nextStep();
+                    }}
                     disabled={!form.getValues("engagementScope")}
                     className="text-white px-10 py-4 text-xl font-bold shadow-xl"
                     style={{ 
-                      background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 100%)',
-                      borderRadius: '12px'
+                      background: 'linear-gradient(135deg, #DC2626 0%, #EF4444 100%)',
+                      borderRadius: '12px',
+                      border: '3px solid #991B1B'
                     }}
                   >
-                    Continue to Planning Objectives
+                    🚀 Continue to Planning Objectives (Scope: {form.getValues("engagementScope") || "NONE"})
                     <ArrowRight className="h-6 w-6 ml-3" />
                   </Button>
                 </div>
