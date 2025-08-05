@@ -73,10 +73,12 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
 
   // Update selected scope when form changes
   useEffect(() => {
-    setSelectedScope(watchedScope);
     // Clear objectives when scope changes
     if (watchedScope !== selectedScope) {
       form.setValue("planningObjectives", []);
+      setSelectedScope(watchedScope);
+    } else if (watchedScope && !selectedScope) {
+      setSelectedScope(watchedScope);
     }
   }, [watchedScope, selectedScope, form]);
 
