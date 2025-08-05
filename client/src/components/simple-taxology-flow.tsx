@@ -385,12 +385,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     name="conceptModules"
                     render={({ field }) => (
                       <FormItem>
-                        <div className="mb-4 p-3 bg-yellow-100 rounded border-2 border-yellow-400">
-                          <h4 className="font-bold text-yellow-800 mb-2">🔍 DEBUG: Concept Modules Section</h4>
-                          <p className="text-yellow-700">
-                            Rendering {conceptModules.length} modules. Selected: {field.value?.length || 0}
-                          </p>
-                        </div>
+
                         
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           {conceptModules.map((module, index) => {
@@ -477,7 +472,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             }}
                           />
                           <div className="absolute bottom-3 right-3 text-sm text-gray-500 bg-white px-2 py-1 rounded-md shadow-sm">
-                            {characterCount}/10,000
+                            {characterCount}/10,000 chars ({Math.round(field.value?.split(/\s+/).filter((word: string) => word.length > 0).length || 0)} words)
                           </div>
                         </div>
                         <FormDescription className="text-gray-600 mt-3">
@@ -532,7 +527,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                         <div>
                           <p className="text-sm font-medium text-gray-600 mb-2">Fact Pattern Length</p>
                           <p className="text-lg font-semibold text-gray-900">
-                            {form.getValues("factPattern").length} characters
+                            {form.getValues("factPattern").length} characters ({Math.round(form.getValues("factPattern").split(/\s+/).filter(word => word.length > 0).length)} words)
                           </p>
                         </div>
                       </div>
