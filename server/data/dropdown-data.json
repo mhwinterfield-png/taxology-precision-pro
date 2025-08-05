@@ -2,49 +2,59 @@
   "scopes": [
     {
       "value": "individual-tax",
-      "label": "Individual Tax Planning",
+      "label": "Individual Tax",
       "description": "Personal income tax optimization and planning strategies"
     },
     {
-      "value": "business-tax",
-      "label": "Business Tax Planning", 
+      "value": "business-structuring",
+      "label": "Business Structuring", 
       "description": "Entity selection, corporate tax strategies, and business optimization"
     },
     {
       "value": "estate-planning",
-      "label": "Estate & Gift Planning",
+      "label": "Estate Planning",
       "description": "Wealth transfer, succession planning, and estate tax strategies"
     },
     {
       "value": "bankruptcy",
-      "label": "Bankruptcy & Insolvency",
+      "label": "Bankruptcy",
       "description": "Tax implications of debt restructuring and bankruptcy proceedings"
     }
   ],
   "objectives": {
     "individual-tax": [
       {
+        "value": "amt-mitigation",
+        "label": "AMT Mitigation",
+        "description": "Alternative Minimum Tax planning and avoidance strategies"
+      },
+      {
+        "value": "state-residency-planning",
+        "label": "State Residency Planning", 
+        "description": "Multi-state tax planning and residency optimization"
+      },
+      {
+        "value": "retirement-contribution-strategies",
+        "label": "Retirement Contribution Strategies",
+        "description": "Maximize retirement account contributions and tax benefits"
+      },
+      {
         "value": "income-optimization",
         "label": "Income Tax Optimization",
         "description": "Minimize current year tax liability through strategic planning"
       },
       {
-        "value": "retirement-planning",
-        "label": "Retirement Tax Planning", 
-        "description": "Optimize retirement account distributions and conversions"
-      },
-      {
         "value": "investment-planning",
         "label": "Investment Tax Planning",
         "description": "Capital gains management and investment structure optimization"
-      },
-      {
-        "value": "charitable-giving",
-        "label": "Charitable Giving Strategies",
-        "description": "Tax-efficient charitable contribution planning"
       }
     ],
-    "business-tax": [
+    "business-structuring": [
+      {
+        "value": "qsbs-planning",
+        "label": "QSBS Planning",
+        "description": "Qualified Small Business Stock tax planning and optimization"
+      },
       {
         "value": "entity-selection",
         "label": "Entity Selection & Formation",
@@ -111,14 +121,14 @@
       "id": "section-199a",
       "title": "Section 199A QBI Deduction",
       "description": "Qualified Business Income deduction strategies and planning",
-      "applicableScopes": ["individual-tax", "business-tax"],
+      "applicableScopes": ["individual-tax", "business-structuring"],
       "filename": "section-199a-qbi-guide.pdf"
     },
     {
       "id": "entity-selection",
       "title": "Entity Selection Guide",
       "description": "Comprehensive analysis of business entity tax implications",
-      "applicableScopes": ["business-tax"],
+      "applicableScopes": ["business-structuring"],
       "filename": "entity-selection-guide.pdf"
     },
     {
@@ -146,7 +156,7 @@
       "id": "business-valuations",
       "title": "Business Valuation for Tax Planning",
       "description": "Valuation strategies for estate and gift tax planning",
-      "applicableScopes": ["business-tax", "estate-planning"],
+      "applicableScopes": ["business-structuring", "estate-planning"],
       "filename": "business-valuation-guide.pdf"
     },
     {

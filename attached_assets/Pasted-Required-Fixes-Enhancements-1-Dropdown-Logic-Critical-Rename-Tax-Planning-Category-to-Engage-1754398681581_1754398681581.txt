@@ -1,0 +1,87 @@
+Required Fixes & Enhancements
+1. Dropdown Logic (Critical)
+Rename "Tax Planning Category" to "Engagement Scope".
+
+Rename "Planning Type" to "Planning Objectives".
+
+Wire dropdowns dynamically to a provided JSON schema (I will upload this).
+
+Objectives must dynamically filter based on Scope.
+
+Example Scopes: Individual Tax, Business Structuring, Estate Planning, Bankruptcy.
+
+Example Objectives: "AMT Mitigation", "State Residency Planning", "Retirement Contribution Strategies", "QSBS Planning", etc.
+
+Remove all hard-coded dropdown entries.
+
+2. Concept Module Selection Screen
+After Objectives are selected, present a checkbox list of Concept Modules (I will provide a list).
+
+These modules correspond to static PDF files.
+
+Selected modules should show as download buttons in the Results Summary screen.
+
+Wire these download buttons to placeholder PDFs I’ll upload for now.
+
+3. Fact Pattern Input (This is working correctly)
+Character limit is correctly set to 10,000 characters.
+
+Ensure it is labeled:
+“Detailed Fact Pattern Input (up to 10,000 characters)”.
+
+Ensure the textarea is 10 lines tall, scrollable.
+
+4. Results Summary Screen Corrections
+Must display:
+
+Selected Scope
+
+Selected Objectives
+
+Selected Concept Modules as download buttons
+
+A Download Dynamic Report button (simulated only, does not need to function yet).
+
+A disabled “Run Advanced AI Analysis (Coming Soon)” button.
+
+The current Results Summary screen is too plain.
+
+5. UI/Visual Design Requirements (High Priority)
+The current UI is unacceptable — it must be polished, professional, and SaaS-grade.
+
+Reference modern planning dashboards on Dribbble for styling:
+
+Clean, modern typography (sans-serif, slightly larger sizes).
+
+Spacing and padding for a clean visual flow.
+
+Rounded, gradient-hover buttons.
+
+Soft card-style containers with shadows.
+
+Progress bar or horizontal stepper across the top indicating current step (e.g., “Step 3 of 5”).
+
+Color palette: Soft blues, grays, and white backgrounds (like a professional SaaS platform).
+
+6. Placeholder PDFs (for Concept Modules)
+I will upload placeholder PDFs.
+
+Wire these PDFs to Concept Module selection and download buttons in the Results Screen.
+
+No need to build file upload logic — static linking is fine.
+
+Do Not Build Yet:
+No backend processing of Fact Pattern input is required at this stage.
+
+The Dynamic Report button is non-functional for now.
+
+The Advanced AI Analysis button is a placeholder (disabled).
+
+Start From Existing Code:
+This is a correction and enhancement pass, not a rebuild from scratch.
+
+Ensure the current Fact Pattern input field remains functional (character limit already resolved).
+
+Workspace Label:
+Taxology Precision Pro — Modular Planning Prototype (Active URL Edits Required)
+

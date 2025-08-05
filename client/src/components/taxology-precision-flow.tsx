@@ -123,6 +123,9 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
     "Results Summary"
   ];
 
+  // Calculate progress percentage
+  const progressPercentage = ((currentStep + 1) / steps.length) * 100;
+
   const progress = ((currentStep + 1) / steps.length) * 100;
 
   const nextStep = () => {
@@ -214,7 +217,7 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
     switch (scope) {
       case "individual-tax":
         return <Users className="h-6 w-6" />;
-      case "business-tax":
+      case "business-structuring":
         return <Building className="h-6 w-6" />;
       case "estate-planning":
         return <Heart className="h-6 w-6" />;
@@ -243,94 +246,116 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header with Progress */}
-      <Card className="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl shadow-lg">
-        <CardHeader className="p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <CardTitle className="text-2xl font-bold">Taxology Precision Pro</CardTitle>
-              <p className="text-blue-100 mt-1">Modular Tax & Estate Planning System</p>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-8 px-4">
+      <div className="max-w-4xl mx-auto space-y-8">
+        {/* Header with Progress */}
+        <Card className="bg-white rounded-2xl shadow-xl border-0 overflow-hidden">
+          <div className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-600 p-6">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <CardTitle className="text-3xl font-bold text-white mb-2">Taxology Precision Pro</CardTitle>
+                <p className="text-blue-100 text-lg">Modular Tax & Estate Planning System</p>
+              </div>
+              <div className="text-right">
+                <div className="text-white/90 text-sm font-medium mb-1">Step {currentStep + 1} of {steps.length}</div>
+                <div className="text-blue-100 text-xl font-bold">{steps[currentStep]}</div>
+              </div>
             </div>
-            <Badge variant="secondary" className="bg-white/20 text-white px-4 py-2">
-              Step {currentStep + 1} of {steps.length}
-            </Badge>
-          </div>
-          
-          <div className="space-y-3">
-            <div className="flex justify-between text-sm text-blue-100">
-              <span>{steps[currentStep]}</span>
-              <span>{Math.round(progress)}% Complete</span>
-            </div>
-            <Progress value={progress} className="bg-white/20" />
             
-            {/* Step indicators */}
-            <div className="flex justify-between items-center mt-4">
+            {/* Progress Bar */}
+            <div className="w-full bg-blue-800/30 rounded-full h-3 overflow-hidden">
+              <div 
+                className="h-full bg-gradient-to-r from-white to-blue-200 rounded-full transition-all duration-500 ease-out"
+                style={{ width: `${progressPercentage}%` }}
+              />
+            </div>
+            
+            {/* Step Indicators */}
+            <div className="flex justify-between mt-4">
               {steps.map((step, index) => (
                 <div key={index} className="flex flex-col items-center">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold ${
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
                     index <= currentStep 
-                      ? "bg-white text-blue-600" 
-                      : "bg-white/20 text-blue-200"
+                      ? 'bg-white text-blue-600 shadow-lg' 
+                      : 'bg-blue-800/30 text-blue-300'
                   }`}>
-                    {index < currentStep ? <CheckCircle className="h-4 w-4" /> : index + 1}
+                    {index < currentStep ? <CheckCircle className="h-5 w-5" /> : index + 1}
                   </div>
-                  <span className="text-xs text-blue-100 mt-1 text-center hidden sm:block">
+                  <div className={`text-xs mt-2 font-medium transition-colors duration-300 ${
+                    index <= currentStep ? 'text-white' : 'text-blue-300'
+                  }`}>
                     {step}
-                  </span>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
-        </CardHeader>
-      </Card>
+        </Card>
 
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
+        {/* Main Content */}
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-8">
           
           {/* Step 0: Engagement Scope Selection */}
           {currentStep === 0 && (
-            <Card className="bg-white rounded-xl shadow-lg border border-gray-200">
-              <CardHeader className="p-6 border-b border-gray-200">
-                <CardTitle className="text-xl font-semibold text-gray-900">
-                  Select Engagement Scope
-                </CardTitle>
-                <p className="text-gray-600 mt-2">
-                  Choose the primary focus area for your tax planning engagement
-                </p>
+            <Card className="bg-white rounded-2xl shadow-xl border-0">
+              <CardHeader className="p-8 border-b border-gray-100">
+                <div className="text-center">
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-3">
+                    Select Engagement Scope
+                  </CardTitle>
+                  <p className="text-gray-600 text-lg">
+                    Choose the primary focus area for your tax planning engagement
+                  </p>
+                </div>
               </CardHeader>
-              <CardContent className="p-6">
+              <CardContent className="p-8">
                 <FormField
                   control={form.control}
                   name="engagementScope"
                   render={({ field }) => (
                     <FormItem>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {dropdownData?.scopes?.map((scope: any) => (
-                          <Card
+                          <div
                             key={scope.value}
-                            className={`cursor-pointer transition-all hover:shadow-md ${
+                            className={`group cursor-pointer transition-all duration-300 hover:scale-105 ${
                               field.value === scope.value
-                                ? "ring-2 ring-blue-500 bg-blue-50"
-                                : "hover:bg-gray-50"
+                                ? "transform scale-105"
+                                : ""
                             }`}
                             onClick={() => field.onChange(scope.value)}
                           >
-                            <CardContent className="p-6">
-                              <div className="flex items-start space-x-4">
-                                <div className="text-blue-600 mt-1">
-                                  {getScopeIcon(scope.value)}
+                            <Card className={`h-full border-2 transition-all duration-300 ${
+                              field.value === scope.value
+                                ? "border-blue-500 bg-gradient-to-br from-blue-50 to-indigo-50 shadow-lg"
+                                : "border-gray-200 hover:border-blue-300 hover:shadow-md"
+                            }`}>
+                              <CardContent className="p-6">
+                                <div className="flex items-start space-x-4">
+                                  <div className={`p-3 rounded-xl transition-colors duration-300 ${
+                                    field.value === scope.value
+                                      ? "bg-blue-600 text-white"
+                                      : "bg-gray-100 text-blue-600 group-hover:bg-blue-100"
+                                  }`}>
+                                    {getScopeIcon(scope.value)}
+                                  </div>
+                                  <div className="flex-1">
+                                    <h3 className="font-bold text-lg text-gray-900 mb-2">{scope.label}</h3>
+                                    <p className="text-gray-600 leading-relaxed">{scope.description}</p>
+                                    {field.value === scope.value && (
+                                      <div className="mt-4">
+                                        <Badge className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1">
+                                          <CheckCircle className="h-4 w-4 mr-1" />
+                                          Selected
+                                        </Badge>
+                                      </div>
+                                    )}
+                                  </div>
                                 </div>
-                                <div className="flex-1">
-                                  <h3 className="font-semibold text-gray-900 mb-2">{scope.label}</h3>
-                                  <p className="text-sm text-gray-600">{scope.description}</p>
-                                  {field.value === scope.value && (
-                                    <Badge className="mt-2 bg-blue-600">Selected</Badge>
-                                  )}
-                                </div>
-                              </div>
-                            </CardContent>
-                          </Card>
+                              </CardContent>
+                            </Card>
+                          </div>
                         ))}
                       </div>
                       <FormMessage />
@@ -343,42 +368,65 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
 
           {/* Step 1: Planning Objectives */}
           {currentStep === 1 && (
-            <Card className="bg-white rounded-xl shadow-lg border border-gray-200">
-              <CardHeader className="p-6 border-b border-gray-200">
-                <CardTitle className="text-xl font-semibold text-gray-900">
-                  Select Planning Objectives
-                </CardTitle>
-                <p className="text-gray-600 mt-2">
-                  Choose specific objectives within your engagement scope
-                </p>
+            <Card className="bg-white rounded-2xl shadow-xl border-0">
+              <CardHeader className="p-8 border-b border-gray-100">
+                <div className="text-center">
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-3">
+                    Select Planning Objectives
+                  </CardTitle>
+                  <p className="text-gray-600 text-lg">
+                    Choose specific objectives within your {dropdownData?.scopes?.find((s: any) => s.value === selectedScope)?.label} engagement
+                  </p>
+                </div>
               </CardHeader>
-              <CardContent className="p-6">
+              <CardContent className="p-8">
                 <FormField
                   control={form.control}
                   name="planningObjectives"
                   render={({ field }) => (
                     <FormItem>
-                      <div className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {availableObjectives.map((objective: any) => (
-                          <div
-                            key={objective.value}
-                            className="flex items-start space-x-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50"
-                          >
-                            <Checkbox
-                              checked={field.value?.includes(objective.value) || false}
-                              onCheckedChange={(checked) => {
-                                const currentValue = field.value || [];
-                                if (checked) {
-                                  field.onChange([...currentValue, objective.value]);
-                                } else {
-                                  field.onChange(currentValue.filter((val: string) => val !== objective.value));
-                                }
-                              }}
-                            />
-                            <div className="flex-1">
-                              <h4 className="font-medium text-gray-900">{objective.label}</h4>
-                              <p className="text-sm text-gray-600 mt-1">{objective.description}</p>
-                            </div>
+                          <div key={objective.value} className="group">
+                            <Card className={`border-2 transition-all duration-300 cursor-pointer ${
+                              field.value?.includes(objective.value)
+                                ? "border-blue-500 bg-gradient-to-br from-blue-50 to-indigo-50 shadow-md"
+                                : "border-gray-200 hover:border-blue-300 hover:shadow-sm"
+                            }`}
+                            onClick={() => {
+                              const currentValue = field.value || [];
+                              const newValue = currentValue.includes(objective.value)
+                                ? currentValue.filter((val: string) => val !== objective.value)
+                                : [...currentValue, objective.value];
+                              field.onChange(newValue);
+                            }}
+                            >
+                              <CardContent className="p-6">
+                                <div className="flex items-start space-x-4">
+                                  <div className={`p-2 rounded-lg transition-colors duration-300 ${
+                                    field.value?.includes(objective.value)
+                                      ? "bg-blue-600"
+                                      : "bg-gray-200 group-hover:bg-blue-100"
+                                  }`}>
+                                    <Checkbox
+                                      checked={field.value?.includes(objective.value) || false}
+                                      onChange={() => {}}
+                                      className="pointer-events-none"
+                                    />
+                                  </div>
+                                  <div className="flex-1">
+                                    <h4 className="font-bold text-gray-900 mb-2">{objective.label}</h4>
+                                    <p className="text-gray-600 text-sm leading-relaxed">{objective.description}</p>
+                                    {field.value?.includes(objective.value) && (
+                                      <Badge className="mt-3 bg-blue-600 text-white px-2 py-1 text-xs">
+                                        <CheckCircle className="h-3 w-3 mr-1" />
+                                        Selected
+                                      </Badge>
+                                    )}
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
                           </div>
                         ))}
                       </div>
@@ -392,46 +440,71 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
 
           {/* Step 2: Concept Modules */}
           {currentStep === 2 && (
-            <Card className="bg-white rounded-xl shadow-lg border border-gray-200">
-              <CardHeader className="p-6 border-b border-gray-200">
-                <CardTitle className="text-xl font-semibold text-gray-900">
-                  Select Concept Modules
-                </CardTitle>
-                <p className="text-gray-600 mt-2">
-                  Choose relevant PDF guides to include in your client report
-                </p>
+            <Card className="bg-white rounded-2xl shadow-xl border-0">
+              <CardHeader className="p-8 border-b border-gray-100">
+                <div className="text-center">
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-3">
+                    Select Concept Modules
+                  </CardTitle>
+                  <p className="text-gray-600 text-lg">
+                    Choose specialized PDF guides relevant to your {dropdownData?.scopes?.find((s: any) => s.value === selectedScope)?.label} engagement
+                  </p>
+                  <div className="mt-4">
+                    <Badge variant="outline" className="text-blue-600 border-blue-200 bg-blue-50 px-4 py-2">
+                      {availableModules.length} modules available
+                    </Badge>
+                  </div>
+                </div>
               </CardHeader>
-              <CardContent className="p-6">
+              <CardContent className="p-8">
                 <FormField
                   control={form.control}
                   name="conceptModules"
                   render={({ field }) => (
                     <FormItem>
-                      <div className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {availableModules.map((module: any) => (
-                          <div
-                            key={module.id}
-                            className="flex items-start space-x-3 p-4 border border-gray-200 rounded-lg hover:bg-gray-50"
-                          >
-                            <Checkbox
-                              checked={field.value?.includes(module.id) || false}
-                              onCheckedChange={(checked) => {
-                                const currentValue = field.value || [];
-                                if (checked) {
-                                  field.onChange([...currentValue, module.id]);
-                                } else {
-                                  field.onChange(currentValue.filter((val: string) => val !== module.id));
-                                }
-                              }}
-                            />
-                            <FileText className="h-5 w-5 text-blue-600 mt-0.5" />
-                            <div className="flex-1">
-                              <h4 className="font-medium text-gray-900">{module.title}</h4>
-                              <p className="text-sm text-gray-600 mt-1">{module.description}</p>
-                              <Badge variant="outline" className="mt-2 text-xs">
-                                {module.filename}
-                              </Badge>
-                            </div>
+                          <div key={module.id} className="group">
+                            <Card className={`h-full border-2 transition-all duration-300 cursor-pointer hover:scale-105 ${
+                              field.value?.includes(module.id)
+                                ? "border-green-500 bg-gradient-to-br from-green-50 to-emerald-50 shadow-lg transform scale-105"
+                                : "border-gray-200 hover:border-green-300 hover:shadow-md"
+                            }`}
+                            onClick={() => {
+                              const currentValue = field.value || [];
+                              const newValue = currentValue.includes(module.id)
+                                ? currentValue.filter((val: string) => val !== module.id)
+                                : [...currentValue, module.id];
+                              field.onChange(newValue);
+                            }}
+                            >
+                              <CardContent className="p-6">
+                                <div className="flex items-start space-x-4">
+                                  <div className={`p-3 rounded-xl transition-all duration-300 ${
+                                    field.value?.includes(module.id)
+                                      ? "bg-green-600 text-white shadow-lg"
+                                      : "bg-gray-100 text-gray-600 group-hover:bg-green-100 group-hover:text-green-600"
+                                  }`}>
+                                    <FileText className="h-6 w-6" />
+                                  </div>
+                                  <div className="flex-1">
+                                    <h4 className="font-bold text-lg text-gray-900 mb-2">{module.title}</h4>
+                                    <p className="text-gray-600 text-sm leading-relaxed mb-3">{module.description}</p>
+                                    <div className="flex items-center justify-between">
+                                      <Badge variant="outline" className="text-xs text-gray-500 border-gray-300">
+                                        📄 {module.filename}
+                                      </Badge>
+                                      {field.value?.includes(module.id) && (
+                                        <Badge className="bg-green-600 text-white px-3 py-1 text-xs">
+                                          <CheckCircle className="h-3 w-3 mr-1" />
+                                          Selected
+                                        </Badge>
+                                      )}
+                                    </div>
+                                  </div>
+                                </div>
+                              </CardContent>
+                            </Card>
                           </div>
                         ))}
                       </div>
@@ -445,32 +518,47 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
 
           {/* Step 3: Fact Pattern Input */}
           {currentStep === 3 && (
-            <Card className="bg-white rounded-xl shadow-lg border border-gray-200">
-              <CardHeader className="p-6 border-b border-gray-200">
-                <CardTitle className="text-xl font-semibold text-gray-900">
-                  Detailed Fact Pattern Input (up to 10,000 characters)
-                </CardTitle>
-                <p className="text-gray-600 mt-2">
-                  Enter the client's full scenario here, including assets, entities, tax issues, and any relevant facts for analysis.
-                </p>
+            <Card className="bg-white rounded-2xl shadow-xl border-0">
+              <CardHeader className="p-8 border-b border-gray-100">
+                <div className="text-center">
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-3">
+                    Detailed Fact Pattern Input
+                  </CardTitle>
+                  <p className="text-gray-600 text-lg mb-4">
+                    Enter the client's comprehensive scenario for analysis
+                  </p>
+                  <div className="flex justify-center space-x-4">
+                    <Badge variant="outline" className="text-green-600 border-green-200 bg-green-50 px-4 py-2">
+                      Up to 10,000 characters
+                    </Badge>
+                    <Badge variant="outline" className="text-blue-600 border-blue-200 bg-blue-50 px-4 py-2">
+                      Minimum 50 characters
+                    </Badge>
+                  </div>
+                </div>
               </CardHeader>
-              <CardContent className="p-6">
+              <CardContent className="p-8">
                 <FormField
                   control={form.control}
                   name="factPattern"
                   render={({ field }) => (
                     <FormItem>
                       <FormControl>
-                        <Textarea
-                          {...field}
-                          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none text-gray-900 placeholder-gray-500"
-                          rows={10}
-                          placeholder="Enter comprehensive client scenario: Entity structures, ownership interests, transaction details, asset compositions, tax objectives, timing considerations, and any relevant background information that will inform the tax planning analysis..."
-                          onChange={(e) => {
-                            field.onChange(e);
-                            setCharacterCount(e.target.value.length);
-                          }}
-                        />
+                        <div className="relative">
+                          <Textarea
+                            {...field}
+                            className="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 resize-none text-gray-900 placeholder-gray-500 text-lg leading-relaxed"
+                            rows={10}
+                            placeholder="Enter comprehensive client scenario: Entity structures, ownership interests, transaction details, asset compositions, tax objectives, timing considerations, and any relevant background information that will inform the tax planning analysis..."
+                            onChange={(e) => {
+                              field.onChange(e);
+                              setCharacterCount(e.target.value.length);
+                            }}
+                          />
+                          <div className="absolute bottom-4 right-4 text-sm text-gray-500 bg-white px-3 py-1 rounded-lg shadow-sm border">
+                            {characterCount.toLocaleString()} / 10,000 characters
+                          </div>
+                        </div>
                       </FormControl>
                       <div className="flex justify-between items-center mt-2">
                         <FormDescription className="text-sm text-gray-500">
@@ -629,6 +717,7 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
           )}
         </form>
       </Form>
+      </div>
     </div>
   );
 }
