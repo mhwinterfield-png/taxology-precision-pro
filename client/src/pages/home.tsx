@@ -1,4 +1,4 @@
-import { TaxologyPrecisionFlow } from "@/components/taxology-precision-flow";
+import { TaxologyPrecisionFlow } from "@/components/taxology-precision-flow-simple";
 import { DocumentPreview } from "@/components/document-preview";
 import { FeaturesShowcase } from "@/components/features-showcase";
 import { ContentTemplates } from "@/components/content-templates";
