@@ -572,8 +572,8 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     </div>
 
                     {/* Sample Downloads Section */}
-                    <div className="rounded-xl p-6 bg-yellow-50 border-2 border-yellow-200">
-                      <h3 className="text-xl font-bold text-gray-900 mb-4">📁 Sample Downloads & Dummy Content</h3>
+                    <div className="rounded-xl p-6 bg-blue-50 border-2 border-blue-200">
+                      <h3 className="text-xl font-bold text-gray-900 mb-4">Sample Downloads & Reference Content</h3>
                       <div className="space-y-4">
                         
                         {/* Static PDF Files */}
@@ -583,10 +583,10 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             <a
                               href="/downloads/amt-mitigation.pdf"
                               target="_blank"
-                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
                             >
                               <div className="flex items-center space-x-3">
-                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <FileText className="h-5 w-5 text-blue-600" />
                                 <span className="font-medium text-gray-900 text-sm">AMT Mitigation</span>
                               </div>
                             </a>
@@ -594,10 +594,10 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             <a
                               href="/downloads/charitable-giving-guide.pdf"
                               target="_blank"
-                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
                             >
                               <div className="flex items-center space-x-3">
-                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <FileText className="h-5 w-5 text-blue-600" />
                                 <span className="font-medium text-gray-900 text-sm">Charitable Giving Guide</span>
                               </div>
                             </a>
@@ -605,10 +605,10 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             <a
                               href="/downloads/credits-vs-deductions.pdf"
                               target="_blank"
-                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
                             >
                               <div className="flex items-center space-x-3">
-                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <FileText className="h-5 w-5 text-blue-600" />
                                 <span className="font-medium text-gray-900 text-sm">Credits vs Deductions</span>
                               </div>
                             </a>
@@ -616,10 +616,10 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             <a
                               href="/downloads/entity-selection-guide.pdf"
                               target="_blank"
-                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
                             >
                               <div className="flex items-center space-x-3">
-                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <FileText className="h-5 w-5 text-blue-600" />
                                 <span className="font-medium text-gray-900 text-sm">Entity Selection Guide</span>
                               </div>
                             </a>
@@ -627,10 +627,10 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             <a
                               href="/downloads/estate-tax-strategies.pdf"
                               target="_blank"
-                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
                             >
                               <div className="flex items-center space-x-3">
-                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <FileText className="h-5 w-5 text-blue-600" />
                                 <span className="font-medium text-gray-900 text-sm">Estate Tax Strategies</span>
                               </div>
                             </a>
@@ -638,10 +638,10 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                             <a
                               href="/downloads/section-199a-qbi-guide.pdf"
                               target="_blank"
-                              className="bg-white p-3 rounded border-2 border-yellow-300 hover:border-yellow-500 transition-colors"
+                              className="bg-white p-3 rounded border-2 border-blue-300 hover:border-blue-500 transition-colors"
                             >
                               <div className="flex items-center space-x-3">
-                                <FileText className="h-5 w-5 text-yellow-600" />
+                                <FileText className="h-5 w-5 text-blue-600" />
                                 <span className="font-medium text-gray-900 text-sm">Section 199A QBI Guide</span>
                               </div>
                             </a>
@@ -688,9 +688,8 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                           </div>
                         </div>
                         
-                        <p className="text-sm text-yellow-700 mt-3">
-                          <strong>Yellow:</strong> Static PDF files from server/static/downloads directory<br/>
-                          <strong>Blue:</strong> Dynamic module downloads generated from endpoints
+                        <p className="text-sm text-gray-600 mt-3">
+                          Access pre-built PDF guides and dynamically generated module downloads for comprehensive tax planning resources.
                         </p>
                       </div>
                     </div>
@@ -699,103 +698,40 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
               </Card>
             )}
 
-            {/* EMERGENCY NAVIGATION - BRIGHT AND OBVIOUS */}
-            <div 
-              className="border-4 border-red-500 bg-red-100 p-8 rounded-lg mt-8"
-              style={{ 
-                backgroundColor: '#FEE2E2',
-                borderColor: '#DC2626',
-                marginTop: '32px',
-                minHeight: '120px'
-              }}
-            >
-              <div className="text-center mb-4">
-                <h3 className="text-2xl font-bold text-red-800">🚨 NAVIGATION SECTION</h3>
-                <p className="text-red-700">Current Step: {currentStep + 1} of {steps.length}</p>
-                <p className="text-red-600">Can Proceed: {canProceed(currentStep) ? "YES" : "NO"}</p>
-                <div className="text-sm text-red-600 mt-2 bg-white p-2 rounded">
-                  DEBUG: Scope="{form.getValues("engagementScope")}" | Objectives={form.getValues("planningObjectives").length} | Modules={form.getValues("conceptModules").length}
-                </div>
-                <button
+            {/* Navigation Controls */}
+            <div className="flex justify-between items-center mt-8">
+              <Button
+                type="button"
+                onClick={prevStep}
+                disabled={currentStep === 0}
+                variant="outline"
+                className="px-6 py-3"
+              >
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Previous
+              </Button>
+
+              {currentStep < steps.length - 1 && (
+                <Button
                   type="button"
                   onClick={() => {
-                    console.log('TEST BUTTON - Form values:', form.getValues());
-                    alert(`Current selections: Scope=${form.getValues("engagementScope")}, Objectives=${form.getValues("planningObjectives").length}`);
-                  }}
-                  className="mt-2 bg-yellow-500 text-black px-4 py-2 rounded font-bold"
-                >
-                  TEST FORM VALUES
-                </button>
-              </div>
-              
-              <div className="flex justify-between items-center">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    console.log('PREVIOUS button clicked');
-                    prevStep();
-                  }}
-                  disabled={currentStep === 0}
-                  className={`px-8 py-4 text-xl font-bold rounded-lg ${
-                    currentStep === 0 
-                      ? 'bg-gray-400 text-gray-700 cursor-not-allowed' 
-                      : 'bg-gray-600 hover:bg-gray-700 text-white cursor-pointer'
-                  }`}
-                  style={{ border: 'none', outline: 'none' }}
-                >
-                  ← PREVIOUS
-                </button>
-
-                <div className="flex flex-col space-y-2">
-                  <div className="text-sm bg-white p-2 rounded">
-                    DEBUG: currentStep={currentStep}, stepsLength={steps.length}, showNext={currentStep < steps.length - 1 ? 'YES' : 'NO'}
-                  </div>
-                  
-                  {currentStep < steps.length - 1 ? (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        console.log('NEXT button clicked, can proceed:', canProceed(currentStep));
-                        console.log('Current form values:', form.getValues());
-                        if (canProceed(currentStep)) {
-                          nextStep();
-                        } else {
-                          alert('Please complete this step first!');
-                        }
-                      }}
-                      disabled={!canProceed(currentStep)}
-                      className={`px-12 py-4 text-2xl font-bold rounded-lg border-4 border-black ${
-                        canProceed(currentStep) 
-                          ? 'bg-green-600 hover:bg-green-700 text-white cursor-pointer' 
-                          : 'bg-gray-400 text-gray-700 cursor-not-allowed'
-                      }`}
-                    >
-                      NEXT STEP → {canProceed(currentStep) ? '(ENABLED)' : '(DISABLED)'}
-                    </button>
-                  ) : (
-                    <div className="text-xl font-bold text-red-800">
-                      Final Step - Use Download Above
-                    </div>
-                  )}
-                  
-                  {/* ALWAYS VISIBLE EMERGENCY NEXT */}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      console.log('EMERGENCY NEXT clicked - forcing advance');
+                    if (canProceed(currentStep)) {
                       nextStep();
-                    }}
-                    className="bg-purple-600 text-white px-8 py-3 text-lg font-bold rounded border-4 border-black"
-                  >
-                    🚨 EMERGENCY ADVANCE TO NEXT STEP
-                  </button>
-                </div>
-              </div>
+                    } else {
+                      toast({
+                        title: "Please complete this step",
+                        description: "Please fill in the required fields before proceeding.",
+                        variant: "destructive",
+                      });
+                    }
+                  }}
+                  disabled={!canProceed(currentStep)}
+                  className="px-6 py-3"
+                >
+                  Next Step
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </Button>
+              )}
             </div>
 
           </form>
