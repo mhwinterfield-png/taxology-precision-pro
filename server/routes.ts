@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { factPatternRequestSchema, type FactPatternRequest, wizardResponseSchema, type WizardResponse } from "@shared/schema";
 import { contentEngine } from "./services/content-engine";
-import { pdfGenerator } from "./services/pdf-generator";
+import { simplePDFGenerator } from "./services/simple-pdf-generator";
 import { generateFactPatternFromWizard } from "./services/wizard-service";
 import path from "path";
 import fs from "fs";
@@ -261,10 +261,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         tableOfContents: { sections: [] }
       };
       
-      const pdfBuffer = await pdfGenerator.generatePDF(document, []);
+      const pdfBuffer = await simplePDFGenerator.generatePDF(document, []);
 
-      res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', `attachment; filename="Taxology-Precision-Pro-Report-${reportId}.pdf"`);
+      res.setHeader('Content-Type', 'text/html');
+      res.setHeader('Content-Disposition', `attachment; filename="Taxology-Precision-Pro-Report-${reportId}.html"`);
       res.send(pdfBuffer);
     } catch (error) {
       console.error("PDF download error:", error);
@@ -289,11 +289,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         tableOfContents: { sections: [] }
       };
       
-      const pdfBuffer = await pdfGenerator.generatePDF(document, []);
+      const pdfBuffer = await simplePDFGenerator.generatePDF(document, []);
 
       const moduleTitle = getModuleTitle(moduleId);
-      res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', `attachment; filename="${moduleTitle}-${reportId}.pdf"`);
+      res.setHeader('Content-Type', 'text/html');
+      res.setHeader('Content-Disposition', `attachment; filename="${moduleTitle}-${reportId}.html"`);
       res.send(pdfBuffer);
     } catch (error) {
       console.error("Module PDF download error:", error);
@@ -322,7 +322,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validModules = modules.filter((module): module is NonNullable<typeof module> => Boolean(module));
 
       // Generate PDF
-      const pdfBuffer = await pdfGenerator.generatePDF(document, validModules);
+      const pdfBuffer = await simplePDFGenerator.generatePDF(document, validModules);
 
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', `attachment; filename="${document.title}.pdf"`);
