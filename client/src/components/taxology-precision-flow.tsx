@@ -48,6 +48,7 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
   const [currentStep, setCurrentStep] = useState(0);
   const [characterCount, setCharacterCount] = useState(0);
   const [selectedScope, setSelectedScope] = useState<string>("");
+  const [prevWatchedScope, setPrevWatchedScope] = useState<string>("");
   const [completedReport, setCompletedReport] = useState<any>(null);
 
   // Fetch dropdown data
@@ -71,14 +72,15 @@ export function TaxologyPrecisionFlow({ onComplete }: TaxologyPrecisionFlowProps
 
   const watchedScope = form.watch("engagementScope");
 
-  // Update selected scope when form changes
-  useEffect(() => {
-    if (watchedScope && watchedScope !== selectedScope) {
+  // Handle scope changes without useEffect
+  if (watchedScope !== prevWatchedScope) {
+    if (watchedScope !== selectedScope && prevWatchedScope) {
       // Clear objectives when scope changes
       form.setValue("planningObjectives", []);
     }
     setSelectedScope(watchedScope);
-  }, [watchedScope]);
+    setPrevWatchedScope(watchedScope);
+  }
 
   // Generate final report
   const generateReportMutation = useMutation({
