@@ -96,20 +96,63 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
     "Debt Cancellation Review"
   ];
 
-  const conceptModules = [
-    "What is the 1040 Form?",
-    "Credits vs Deductions Explainer",
-    "Capital Gains Overview",
-    "Home Office Deduction Guide",
-    "Entity Comparison Chart",
-    "QSBS Benefits Overview",
-    "Owner Compensation Guide",
-    "What is a Trust?",
-    "Trust vs Probate Savings",
-    "Revocable vs Irrevocable Trusts",
-    "CODI Exclusion Flowchart",
-    "Bankruptcy Tax Attributes"
-  ];
+  // Dynamic concept modules based on selected engagement scope
+  const getConceptModules = () => {
+    const selectedScope = form.getValues("engagementScope");
+    if (!selectedScope) return [];
+    
+    const moduleMap: Record<string, string[]> = {
+      "individual-tax": [
+        "What is the 1040 Form?",
+        "Credits vs Deductions Explainer",
+        "Capital Gains Overview", 
+        "Home Office Deduction Guide",
+        "Tax Bracket Visualization 2025",
+        "Standard vs Itemized Deduction Decision Tree",
+        "Retirement Account Comparison Chart",
+        "AMT Mitigation Strategies Flowchart",
+        "State Tax Planning Considerations",
+        "Tax Loss Harvesting Guide",
+        "Estimated Tax Payment Calendar",
+        "Child Tax Credit vs Dependent Care Credit",
+        "HSA Triple Tax Advantage Explainer",
+        "Social Security Taxation Thresholds"
+      ],
+      "business-structuring": [
+        "Entity Comparison Chart",
+        "QSBS Benefits Overview",
+        "Owner Compensation Guide",
+        "Quarterly Business Tax Calendar",
+        "Business Deduction Categories Breakdown",
+        "Section 199A QBI Deduction Guide",
+        "Cash vs Accrual Accounting Decision Matrix",
+        "Business Vehicle Deduction Options",
+        "Depreciation Methods Comparison",
+        "Self-Employment Tax Optimization",
+        "Business Formation State-by-State Guide"
+      ],
+      "estate-planning": [
+        "What is a Trust?", 
+        "Trust vs Probate Savings Infographic",
+        "Revocable vs Irrevocable Trusts",
+        "2025 Estate Tax Exemption Thresholds",
+        "Beneficiary Designation Best Practices",
+        "Power of Attorney Types & Uses",
+        "Generation-Skipping Tax Overview",
+        "Gift Tax Annual Exclusion Planning"
+      ],
+      "bankruptcy-tax": [
+        "CODI Exclusion Flowchart",
+        "Bankruptcy Tax Attributes Overview",
+        "Insolvency Test Calculation Worksheet",
+        "Discharge of Indebtedness Tax Implications"
+      ]
+    };
+    
+    return moduleMap[selectedScope] || [];
+  };
+
+  const conceptModules = getConceptModules();
 
   const steps = [
     "Engagement Scope",
@@ -393,10 +436,10 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     </p>
                     <div className="mt-4 p-3 bg-blue-50 rounded-lg">
                       <p className="text-blue-800 font-medium">
-                        📋 SCROLL DOWN to see {conceptModules.length} available concept modules below
+                        📋 {conceptModules.length} concept modules available for selection
                       </p>
                       <p className="text-blue-600 text-sm mt-1">
-                        You must select at least 1 module to continue to the next step
+                        Select at least 1 module to continue • Scroll through options if needed
                       </p>
                     </div>
                   </div>
@@ -409,7 +452,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                       <FormItem>
 
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-h-96 overflow-y-auto pr-2">
                           {conceptModules.map((module, index) => {
                             const isSelected = field.value?.includes(module) || false;
                             return (

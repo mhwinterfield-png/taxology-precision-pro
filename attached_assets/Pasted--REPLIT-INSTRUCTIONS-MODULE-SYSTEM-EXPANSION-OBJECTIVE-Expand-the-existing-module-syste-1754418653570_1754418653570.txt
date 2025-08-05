@@ -1,0 +1,137 @@
+# REPLIT INSTRUCTIONS - MODULE SYSTEM EXPANSION
+
+## 🎯 OBJECTIVE
+Expand the existing module system infrastructure to accommodate 37 total concept modules across all engagement scopes. This is a technical framework expansion only - no content creation required.
+
+---
+
+## ⚠️ CRITICAL: INFRASTRUCTURE ONLY
+- **DO NOT create actual module content or descriptions**
+- **DO NOT design infographics or PDFs**
+- **ONLY expand the technical framework to handle more modules**
+- **Add placeholder entries with titles provided below**
+
+---
+
+## 🔧 REQUIRED TECHNICAL CHANGES
+
+### 1. JSON Data Structure Expansion
+
+**Current module counts:**
+- Individual Tax Planning: 4 modules → **Expand to 14 modules**
+- Business Tax & Structuring: 3 modules → **Expand to 11 modules** 
+- Estate Planning: 3 modules → **Expand to 8 modules**
+- Bankruptcy & Insolvency: 2 modules → **Expand to 4 modules**
+
+### 2. UI Scaling Requirements
+
+**Module Selection Screen (Step 3):**
+- Ensure UI can display up to 14 modules in a single category
+- Add scroll functionality if needed for longer module lists
+- Maintain clean card layout with proper spacing
+- Test that checkbox selection works with larger lists
+
+**Results Summary Screen (Step 5):**
+- Ensure download section can handle multiple selected modules
+- Maintain clean layout when displaying many download buttons
+- Test with maximum possible selections (all 14 Individual modules)
+
+---
+
+## 📋 EXACT MODULE TITLES TO ADD
+
+### Individual Tax Planning (Add 10 modules):
+1. "Tax Bracket Visualization 2025"
+2. "Standard vs Itemized Deduction Decision Tree"
+3. "Retirement Account Comparison Chart"
+4. "AMT Mitigation Strategies Flowchart"
+5. "State Tax Planning Considerations"
+6. "Tax Loss Harvesting Guide"
+7. "Estimated Tax Payment Calendar"
+8. "Child Tax Credit vs Dependent Care Credit"
+9. "HSA Triple Tax Advantage Explainer"
+10. "Social Security Taxation Thresholds"
+
+### Business Tax & Structuring (Add 8 modules):
+1. "Quarterly Business Tax Calendar"
+2. "Business Deduction Categories Breakdown"
+3. "Section 199A QBI Deduction Guide"
+4. "Cash vs Accrual Accounting Decision Matrix"
+5. "Business Vehicle Deduction Options"
+6. "Depreciation Methods Comparison"
+7. "Self-Employment Tax Optimization"
+8. "Business Formation State-by-State Guide"
+
+### Estate Planning (Add 5 modules):
+1. "2025 Estate Tax Exemption Thresholds"
+2. "Beneficiary Designation Best Practices"
+3. "Power of Attorney Types & Uses"
+4. "Generation-Skipping Tax Overview"
+5. "Gift Tax Annual Exclusion Planning"
+
+### Bankruptcy & Insolvency Tax (Add 2 modules):
+1. "Insolvency Test Calculation Worksheet"
+2. "Discharge of Indebtedness Tax Implications"
+
+---
+
+## 🔧 TECHNICAL IMPLEMENTATION REQUIREMENTS
+
+### JSON Structure Updates:
+- Add all new module titles to appropriate engagement scope arrays
+- Maintain consistent naming convention
+- Ensure proper JSON syntax and structure
+- Use placeholder descriptions like "Professional tax guidance document"
+
+### Download Link Placeholders:
+- Create placeholder download URLs for all new modules
+- Format: `/downloads/[module-name-lowercase-with-hyphens].pdf`
+- Example: `/downloads/tax-bracket-visualization-2025.pdf`
+
+### UI Responsiveness:
+- Test module selection screen with maximum module counts
+- Ensure proper spacing and readability
+- Verify scroll functionality works smoothly
+- Check mobile display with expanded module lists
+
+---
+
+## ✅ TESTING REQUIREMENTS
+
+**Test with each engagement scope:**
+☐ Individual Tax Planning: Select all 14 modules, verify results screen
+☐ Business Tax & Structuring: Select all 11 modules, verify display
+☐ Estate Planning: Select all 8 modules, verify layout
+☐ Bankruptcy & Insolvency: Select all 4 modules, verify functionality
+
+**UI/UX Testing:**
+☐ Module selection screen scales properly with more options
+☐ Checkbox selection works smoothly with larger lists
+☐ Results summary displays many download buttons cleanly
+☐ Mobile layout remains functional with expanded module lists
+☐ No performance issues with larger data structure
+
+---
+
+## 🚫 WHAT NOT TO DO
+
+- **Do NOT create actual PDF files**
+- **Do NOT write detailed module descriptions** 
+- **Do NOT design infographic content**
+- **Do NOT change existing functionality** - only expand capacity
+- **Do NOT modify the core user flow** - just increase module handling
+
+---
+
+## 🎯 SUCCESS CRITERIA
+
+**Framework Expansion:** System can handle 37 total modules across all scopes
+**UI Scalability:** Interface remains clean and functional with maximum module selections  
+**Technical Integrity:** No bugs or performance issues introduced
+**Consistent Experience:** Expanded system feels natural and professional
+
+---
+
+## 📋 DELIVERABLE
+
+**A technically robust module system** that can accommodate the full professional module library while maintaining the current excellent user experience and visual design quality.

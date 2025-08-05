@@ -16,7 +16,17 @@
         "What is the 1040 Form?",
         "Credits vs Deductions Explainer",
         "Capital Gains Overview", 
-        "Home Office Deduction Guide"
+        "Home Office Deduction Guide",
+        "Tax Bracket Visualization 2025",
+        "Standard vs Itemized Deduction Decision Tree",
+        "Retirement Account Comparison Chart",
+        "AMT Mitigation Strategies Flowchart",
+        "State Tax Planning Considerations",
+        "Tax Loss Harvesting Guide",
+        "Estimated Tax Payment Calendar",
+        "Child Tax Credit vs Dependent Care Credit",
+        "HSA Triple Tax Advantage Explainer",
+        "Social Security Taxation Thresholds"
       ]
     },
     {
@@ -33,7 +43,15 @@
       "modules": [
         "Entity Comparison Chart",
         "QSBS Benefits Overview",
-        "Owner Compensation Guide"
+        "Owner Compensation Guide",
+        "Quarterly Business Tax Calendar",
+        "Business Deduction Categories Breakdown",
+        "Section 199A QBI Deduction Guide",
+        "Cash vs Accrual Accounting Decision Matrix",
+        "Business Vehicle Deduction Options",
+        "Depreciation Methods Comparison",
+        "Self-Employment Tax Optimization",
+        "Business Formation State-by-State Guide"
       ]
     },
     {
@@ -50,7 +68,12 @@
       "modules": [
         "What is a Trust?", 
         "Trust vs Probate Savings Infographic",
-        "Revocable vs Irrevocable Trusts"
+        "Revocable vs Irrevocable Trusts",
+        "2025 Estate Tax Exemption Thresholds",
+        "Beneficiary Designation Best Practices",
+        "Power of Attorney Types & Uses",
+        "Generation-Skipping Tax Overview",
+        "Gift Tax Annual Exclusion Planning"
       ]
     },
     {
@@ -64,7 +87,9 @@
       ],
       "modules": [
         "CODI Exclusion Flowchart",
-        "Bankruptcy Tax Attributes Overview"
+        "Bankruptcy Tax Attributes Overview",
+        "Insolvency Test Calculation Worksheet",
+        "Discharge of Indebtedness Tax Implications"
       ]
     }
   ]
