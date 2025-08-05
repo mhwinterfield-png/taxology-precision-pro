@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { WelcomePage } from "@/pages/welcome";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { z } from "zod";
@@ -42,6 +43,7 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
   const { toast } = useToast();
   const [currentStep, setCurrentStep] = useState(0);
   const [characterCount, setCharacterCount] = useState(0);
+  const [showWelcome, setShowWelcome] = useState(true);
 
   const form = useForm<TaxologyData>({
     resolver: zodResolver(taxologySchema),
@@ -223,6 +225,9 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
   const prevStep = () => {
     if (currentStep > 0) {
       setCurrentStep(currentStep - 1);
+    } else {
+      // If on first step, go back to welcome page
+      setShowWelcome(true);
     }
   };
 
@@ -239,6 +244,11 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
       default: return true;
     }
   };
+
+  // Show welcome page first
+  if (showWelcome) {
+    return <WelcomePage onStart={() => setShowWelcome(false)} />;
+  }
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#F9FAFB' }}>
@@ -307,8 +317,11 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     <CardTitle className="text-2xl font-bold text-gray-900 mb-3">
                       Select Engagement Scope
                     </CardTitle>
-                    <p className="text-gray-600 text-lg">
+                    <p className="text-gray-600 text-lg mb-4">
                       Choose the primary focus area for your tax planning engagement
+                    </p>
+                    <p className="text-gray-500 text-base max-w-3xl mx-auto leading-relaxed">
+                      Choose the primary focus area for your tax planning engagement. Each scope contains specialized strategies and educational materials tailored to that planning area. This determines which objectives and modules will be available in the following steps.
                     </p>
                   </div>
                 </CardHeader>
@@ -375,8 +388,11 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     <CardTitle className="text-2xl font-bold text-gray-900 mb-3">
                       Select Planning Objectives
                     </CardTitle>
-                    <p className="text-gray-600 text-lg">
+                    <p className="text-gray-600 text-lg mb-4">
                       Choose specific objectives for your tax planning engagement
+                    </p>
+                    <p className="text-gray-500 text-base max-w-3xl mx-auto leading-relaxed">
+                      Select specific tax planning objectives that match your client's situation and goals. These represent the key strategies you want to explore. You can select multiple objectives - each one will influence the available educational modules and final recommendations.
                     </p>
                   </div>
                 </CardHeader>
@@ -436,8 +452,11 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     <CardTitle className="text-2xl font-bold text-gray-900 mb-3">
                       Select Concept Modules
                     </CardTitle>
-                    <p className="text-gray-600 text-lg">
+                    <p className="text-gray-600 text-lg mb-4">
                       Choose specialized PDF guides for your engagement
+                    </p>
+                    <p className="text-gray-500 text-base max-w-3xl mx-auto leading-relaxed mb-4">
+                      Choose educational PDF guides that will help explain tax concepts to your client. These professionally-designed infographics and flowcharts make complex tax strategies easy to understand. Selected modules will be included in your downloadable client materials.
                     </p>
                     <div className="mt-4 p-3 bg-blue-50 rounded-lg">
                       <p className="text-blue-800 font-medium">
@@ -518,8 +537,11 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     <CardTitle className="text-2xl font-bold text-gray-900 mb-3">
                       Enter Fact Pattern Details
                     </CardTitle>
-                    <p className="text-gray-600 text-lg">
+                    <p className="text-gray-600 text-lg mb-4">
                       Provide comprehensive details about your client's situation
+                    </p>
+                    <p className="text-gray-500 text-base max-w-3xl mx-auto leading-relaxed">
+                      Provide comprehensive details about your client's financial situation, family structure, business interests, and planning goals. The more detail you provide, the more targeted and valuable the analysis will be. Include income sources, assets, liabilities, and any specific concerns or objectives.
                     </p>
                   </div>
                 </CardHeader>
@@ -565,8 +587,11 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                     <CardTitle className="text-2xl font-bold text-gray-900 mb-3">
                       Engagement Summary & Downloads
                     </CardTitle>
-                    <p className="text-gray-600 text-lg">
+                    <p className="text-gray-600 text-lg mb-4">
                       Review your engagement configuration and download your reports
+                    </p>
+                    <p className="text-gray-500 text-base max-w-3xl mx-auto leading-relaxed">
+                      Review your engagement configuration and download your customized planning materials. You'll receive the selected educational modules plus a comprehensive planning framework tailored to your client's situation.
                     </p>
                   </div>
                 </CardHeader>

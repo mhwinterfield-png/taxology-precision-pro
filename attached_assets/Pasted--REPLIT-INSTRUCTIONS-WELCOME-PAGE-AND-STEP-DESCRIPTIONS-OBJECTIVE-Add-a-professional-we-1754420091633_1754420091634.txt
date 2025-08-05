@@ -1,0 +1,156 @@
+# REPLIT INSTRUCTIONS - WELCOME PAGE AND STEP DESCRIPTIONS
+
+## 🎯 OBJECTIVE
+Add a professional welcome/onboarding page before Step 1 and enhance each step with descriptive guidance text. This improves user understanding and professional credibility.
+
+---
+
+## 📋 REQUIRED ADDITIONS
+
+### 1. NEW WELCOME PAGE (Before Current Step 1)
+
+**Create a new initial page that appears before the current "Select Engagement Scope" screen.**
+
+**Page Structure:**
+- Same header design as current pages (blue header with Taxology Precision Pro branding)
+- Main content area with welcome content (see exact text below)
+- Single primary button to proceed to Step 1
+- Professional styling consistent with current design
+
+**EXACT WELCOME PAGE CONTENT:**
+```
+Welcome to Taxology Precision Pro
+Professional Tax Planning Made Simple
+
+Turn Complex Tax Strategies Into Clear Client Conversations
+
+Ready to create professional tax planning materials in just 5 minutes? This system guides you through selecting the perfect combination of strategies and educational resources for your client's unique situation.
+
+What You'll Accomplish:
+• Build a customized tax planning analysis
+• Select client-friendly educational materials
+• Generate professional reports with visual explanations
+• Create materials that make complex concepts easy to understand
+
+What You'll Receive:
+• Downloadable PDF modules tailored to your client
+• Professional-grade infographics and flowcharts
+• Strategic planning framework
+• Ready-to-use client presentation materials
+
+Your Simple 5-Step Process:
+1. Choose your engagement focus area
+2. Select specific planning objectives  
+3. Pick educational modules for your client
+4. Enter detailed client scenario
+5. Download your customized materials
+
+[Start Building Your Client Materials →]
+```
+
+**Button Styling:** Use primary button style (blue gradient) with text "Begin Tax Planning Analysis"
+
+---
+
+### 2. ENHANCED STEP DESCRIPTIONS
+
+**Add descriptive text under each step header on existing pages.**
+
+**Styling Requirements:**
+- Smaller font size than main headers
+- Gray text color (#6B7280 or similar)
+- Positioned directly under the step title
+- Maximum width to prevent text from spanning too wide
+- Consistent spacing and formatting across all steps
+
+**EXACT STEP DESCRIPTIONS TO ADD:**
+
+### Step 1: Select Engagement Scope
+**Add under "Select Engagement Scope" header:**
+```
+Choose the primary focus area for your tax planning engagement. Each scope contains specialized strategies and educational materials tailored to that planning area. This determines which objectives and modules will be available in the following steps.
+```
+
+### Step 2: Select Planning Objectives  
+**Add under "Select Planning Objectives" header:**
+```
+Select specific tax planning objectives that match your client's situation and goals. These represent the key strategies you want to explore. You can select multiple objectives - each one will influence the available educational modules and final recommendations.
+```
+
+### Step 3: Select Concept Modules
+**Add under "Select Concept Modules" header:**
+```
+Choose educational PDF guides that will help explain tax concepts to your client. These professionally-designed infographics and flowcharts make complex tax strategies easy to understand. Selected modules will be included in your downloadable client materials.
+```
+
+### Step 4: Enter Fact Pattern Details
+**Add under "Enter Fact Pattern Details" header:**
+```
+Provide comprehensive details about your client's financial situation, family structure, business interests, and planning goals. The more detail you provide, the more targeted and valuable the analysis will be. Include income sources, assets, liabilities, and any specific concerns or objectives.
+```
+
+### Step 5: Results Summary
+**Add under "Engagement Summary & Downloads" header:**
+```
+Review your engagement configuration and download your customized planning materials. You'll receive the selected educational modules plus a comprehensive planning framework tailored to your client's situation.
+```
+
+---
+
+## 🔧 TECHNICAL IMPLEMENTATION NOTES
+
+### Welcome Page Requirements:
+- Create new route/page before existing Step 1
+- Update navigation/routing to include welcome page
+- Maintain consistent header and footer design
+- Ensure responsive design for mobile devices
+- Button should advance to current Step 1 (Engagement Scope)
+
+### Step Description Requirements:
+- Add description text containers under existing step headers
+- Use consistent typography and spacing
+- Ensure descriptions don't interfere with existing functionality
+- Test on mobile devices for proper text wrapping
+- Maintain professional appearance and readability
+
+### Navigation Updates:
+- Welcome page should not appear in step counter/progress bar
+- Step counter should still show "Step 1 of 5" starting from Engagement Scope
+- Back button on Step 1 should return to Welcome page (optional)
+
+---
+
+## ✅ TESTING REQUIREMENTS
+
+**Welcome Page Testing:**
+☐ Welcome page loads properly with all content
+☐ "Begin Tax Planning Analysis" button advances to Step 1
+☐ Page maintains consistent styling with rest of application
+☐ Mobile responsive design works properly
+☐ All bullet points and formatting display correctly
+
+**Step Description Testing:**
+☐ All 5 step descriptions appear under their respective headers
+☐ Text formatting is consistent across all steps
+☐ Descriptions don't interfere with existing functionality
+☐ Mobile display remains clean and readable
+☐ Text color and sizing provide good readability contrast
+
+**Overall Flow Testing:**
+☐ Complete user journey from Welcome → Step 5 works smoothly
+☐ Navigation between steps remains functional
+☐ No broken layouts or styling conflicts introduced
+☐ Professional appearance maintained throughout
+
+---
+
+## 🎯 SUCCESS CRITERIA
+
+**User Experience:** First-time users immediately understand what the system does and how to use it
+**Professional Credibility:** Welcome page establishes trust and sets proper expectations
+**Guidance Quality:** Step descriptions provide clear direction at each decision point
+**Visual Consistency:** All additions match the existing high-quality design standards
+
+---
+
+**DELIVERABLE:** A professional onboarding experience that guides users from initial landing through completion, with clear expectations and step-by-step guidance throughout the process.
