@@ -1,4 +1,4 @@
-import { TaxologyPrecisionPro } from "@/components/taxology-precision-pro";
+import { SimpleTaxologyFlow } from "@/components/simple-taxology-flow";
 import { DocumentPreview } from "@/components/document-preview";
 import { FeaturesShowcase } from "@/components/features-showcase";
 import { ContentTemplates } from "@/components/content-templates";
@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Main Flow */}
-      <TaxologyPrecisionPro onComplete={handleReportComplete} />
+      <SimpleTaxologyFlow onComplete={handleReportComplete} />
 
       {/* Features Section - Show when not in active flow - Hidden for now to focus on main app */}
       {false && !completedReport && (
