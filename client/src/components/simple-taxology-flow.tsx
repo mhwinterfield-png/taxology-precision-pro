@@ -609,38 +609,53 @@ export function SimpleTaxologyFlow({ onComplete }: SimpleTaxologyFlowProps) {
                   ← PREVIOUS
                 </button>
 
-                {currentStep < steps.length - 1 ? (
+                <div className="flex flex-col space-y-2">
+                  <div className="text-sm bg-white p-2 rounded">
+                    DEBUG: currentStep={currentStep}, stepsLength={steps.length}, showNext={currentStep < steps.length - 1 ? 'YES' : 'NO'}
+                  </div>
+                  
+                  {currentStep < steps.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        console.log('NEXT button clicked, can proceed:', canProceed(currentStep));
+                        console.log('Current form values:', form.getValues());
+                        if (canProceed(currentStep)) {
+                          nextStep();
+                        } else {
+                          alert('Please complete this step first!');
+                        }
+                      }}
+                      disabled={!canProceed(currentStep)}
+                      className={`px-12 py-4 text-2xl font-bold rounded-lg border-4 border-black ${
+                        canProceed(currentStep) 
+                          ? 'bg-green-600 hover:bg-green-700 text-white cursor-pointer' 
+                          : 'bg-gray-400 text-gray-700 cursor-not-allowed'
+                      }`}
+                    >
+                      NEXT STEP → {canProceed(currentStep) ? '(ENABLED)' : '(DISABLED)'}
+                    </button>
+                  ) : (
+                    <div className="text-xl font-bold text-red-800">
+                      Final Step - Use Download Above
+                    </div>
+                  )}
+                  
+                  {/* ALWAYS VISIBLE EMERGENCY NEXT */}
                   <button
                     type="button"
                     onClick={(e) => {
                       e.preventDefault();
-                      e.stopPropagation();
-                      console.log('NEXT button clicked, can proceed:', canProceed(currentStep));
-                      console.log('Current form values:', form.getValues());
-                      if (canProceed(currentStep)) {
-                        nextStep();
-                      } else {
-                        alert('Please complete this step first!');
-                      }
+                      console.log('EMERGENCY NEXT clicked - forcing advance');
+                      nextStep();
                     }}
-                    disabled={!canProceed(currentStep)}
-                    className={`px-12 py-4 text-2xl font-bold rounded-lg transition-all ${
-                      canProceed(currentStep) 
-                        ? 'bg-green-600 hover:bg-green-700 text-white cursor-pointer' 
-                        : 'bg-gray-400 text-gray-700 cursor-not-allowed'
-                    }`}
-                    style={{
-                      border: 'none',
-                      outline: 'none'
-                    }}
+                    className="bg-purple-600 text-white px-8 py-3 text-lg font-bold rounded border-4 border-black"
                   >
-                    NEXT STEP → {canProceed(currentStep) ? '(ENABLED)' : '(DISABLED)'}
+                    🚨 EMERGENCY ADVANCE TO NEXT STEP
                   </button>
-                ) : (
-                  <div className="text-xl font-bold text-red-800">
-                    Final Step - Use Download Above
-                  </div>
-                )}
+                </div>
               </div>
             </div>
 
